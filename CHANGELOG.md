@@ -1,3 +1,21 @@
+# 3.3.2
+
+> [!note]- English
+>
+> ## Fixes
+>
+> - Card dialog: clicking a MARK or block link in the card body switches directly to the linked thino (or opens the linked note), instead of doing nothing on desktop or restarting Obsidian on mobile.
+> - Pro activation: temporary network errors when refreshing a PKMer token no longer drop your sign-in, login state is stored per device instead of overwriting other synced devices through `data.json`, and Pro notices now explain the specific cause with a retry option when offline.
+> - Layout: responsive layout now follows the Thino pane's own width so Modern's three columns fall back cleanly to two columns in narrow splits without clipping the sidebar, and card width, borders, and controls follow Obsidian's theme tokens.
+
+> [!tips]+ 中文
+>
+> ## 修复
+>
+> - 卡片阅读视图：点击卡片正文中的 MARK 或块引用链接会直接跳转到对应的 Thino（或打开对应笔记），不再在桌面端无响应或在移动端导致 Obsidian 崩溃重启。
+> - 专业版激活：启动时若因网络波动导致 PKMer 令牌刷新失败，不再清除本机登录状态；登录与设备状态改为在各自设备本地保存，多设备同步 `data.json` 不再互相覆盖；Pro 提示统一说明具体原因，并在无法连接时提供「重新检查」按钮。
+> - 布局与外观：响应式布局改为跟随 Thino 面板自身宽度，窄窗口或分屏下 Modern 三栏会自动回退为两栏，不再裁切侧边栏；卡片宽度、边框与按钮样式跟随 Obsidian 主题变量。
+
 # 3.3.1
 
 > [!note]- English
