@@ -1,121 +1,113 @@
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Quorafind/Obsidian-Thino/blob/main/media/dark-thino.svg">
-  <img alt="Light mode" style="" src="https://github.com/Quorafind/Obsidian-Thino/blob/main/media/light-thino.svg">
-</picture>
-<p>Thino: A new way for you to quick capture an idea in Obsidian.</p>
+  <a href="https://thino.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Quorafind/Obsidian-Thino/main/media/hero-atelier-dusk.webp">
+      <img alt="Thino — Catch ideas as they come." src="https://raw.githubusercontent.com/Quorafind/Obsidian-Thino/main/media/hero-atelier-light.webp" width="100%">
+    </picture>
+  </a>
+
+  <br />
+
+  <a href="https://thino.app">
+    <img src="https://raw.githubusercontent.com/Quorafind/Obsidian-Thino/main/media/thino-mark.svg" alt="Thino" width="56" height="56" />
+  </a>
+
+  <h1>Thino</h1>
+
+  <p><strong>Catch ideas as they come.</strong><br />
+  A calm, fast capture space for Obsidian — now connected with <strong>Thino Desktop</strong> and <strong>Thino Web</strong>.</p>
+
+  <p>
+    <a href="https://thino.app">Website</a> ·
+    <a href="https://my.thino.app">Web App</a> ·
+    <a href="https://thino.app/download/">Download (Windows / Android)</a> ·
+    <a href="https://thino.app/docs/en/">Docs</a> ·
+    <a href="https://thino.app/pro/">Pro & Pricing</a> ·
+    <a href="https://thino.app/changelog/">Changelog</a>
+  </p>
+
+  <p>
+    <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+  </p>
 </div>
 
-<div align="center">
-  <a href="https://wakatime.com/badge/user/58e91e50-0298-48e9-b2b6-8567cfc4f2fe/project/292fa896-30ea-47f5-be85-7d8398591cbb"><img src="https://wakatime.com/badge/user/58e91e50-0298-48e9-b2b6-8567cfc4f2fe/project/292fa896-30ea-47f5-be85-7d8398591cbb.svg" alt="wakatime"></a> <a href="https://wakatime.com/badge/user/58e91e50-0298-48e9-b2b6-8567cfc4f2fe/project/6d32fae0-c591-478a-860b-33592db7bc79"><img src="https://wakatime.com/badge/user/58e91e50-0298-48e9-b2b6-8567cfc4f2fe/project/6d32fae0-c591-478a-860b-33592db7bc79.svg" alt="wakatime"></a>
-</div>
+---
 
-<div align="center">
-  <a href="https://thino.pkmer.net/en/">English</a> | <a href="https://thino.pkmer.net/">中文</a>
-</div>
+## One Flow Across Obsidian, Desktop & Web
 
+Thino started inside Obsidian so every fleeting thought stays in plain Markdown files you own. With **[thino.app](https://thino.app)**, your capture flow now extends beyond Obsidian whenever inspiration strikes:
 
+| Platform | Best for | Availability |
+| --- | --- | --- |
+| **Thino for Obsidian** *(this plugin)* | Local-first Markdown capture, multi-source vault views, FSRS review, local API, Super AI | Obsidian Desktop & Mobile (1.12.2+) |
+| **[Thino Web](https://my.thino.app)** | Instant browser workspace, web clipping, full-text search, two-way sync with Obsidian, AI workflows (Pro) | Any modern browser |
+| **[Thino Native Apps](https://thino.app/download/)** | Lightweight native capture that works **completely offline locally** — sign in only when you want cross-device sync | Windows (Desktop) & Android *(Beta)* |
 
-> [!warning]  
-> From version 2.0.0, thino is not open-source anymore. You can still use it for free, but you need to buy a license to use some advanced features. You can buy a pro license from [here](https://thino.pkmer.net/).
+> Want two-way sync between Obsidian, Web, and native apps? Connect your account inside **Thino Settings → General → Sync service** (powered by our incremental sync engine with offline queue).
+
+---
+
+## Why Thino for Obsidian
+
+- **Local-first Markdown storage**: Built-in **Journal mode** (daily, weekly, monthly, or yearly notes — no third-party periodic plugin required), plus Pro multi-source support for single file, multi-file folders, and Canvas organizer.
+- **Frictionless capture**: Stream-style Live Preview editor, global floating editor, quick capture hotkeys, custom completions, and local HTTP API with the **Thino Capture** browser extension.
+- **Rich views & queries**: Switch between Modern, Classic, and Focus layouts, plus Masonry/Gallery, Moments, Chat, Calendar, and Table views. Embed dynamic `thino` code-block queries (`list`, `table`, `cloud`, `chart`) anywhere in your vault.
+- **Review & share**: Built-in **FSRS spaced-repetition daily review** and random resurface to turn fleeting notes into lasting ideas; export polished note cards as crisp images (1×–3× scale).
+- **Super AI (BYOK)**: Semantic search and conversational Q&A over your own notes using your own OpenAI-compatible / embedding providers.
+
+---
+
+## Free vs Pro
+
+Core capture and review stay free forever. Upgrade to **Thino Pro** to unlock multi-source storage, advanced views, cross-device sync, and power workflows — see full pricing and Web Pro plans at **[thino.app/pro](https://thino.app/pro/)**.
+
+| Capability | Free | Pro |
+| --- | :---: | :---: |
+| Built-in Journal mode (daily / weekly / monthly / yearly) | ✅ | ✅ |
+| Global editor, quick search, tags & filters | ✅ | ✅ |
+| Daily review (FSRS) & random review | ✅ | ✅ |
+| Share memos as styled images (1×–3× export scale) | ✅ | ✅ |
+| `thino` code-block queries (`list`, `table`, `cloud`, `chart`) | ✅ | ✅ |
+| Multi-source storage (single file, multi-file, Canvas organizer) | — | ✅ |
+| Extra views (Masonry / Gallery, Moments, Chat, Calendar, Table) | — | ✅ |
+| Custom activity heatmap & daily progress bar | — | ✅ |
+| Two-way sync with [Thino Web](https://my.thino.app) & native apps | — | ✅ |
+| Local HTTP API, Chrome clipper & global capture hotkey | — | ✅ |
+| Super AI semantic search & chat (bring your own API key) | — | ✅ |
+| Content masking / privacy lock & desktop WeChat integration | — | ✅ |
+
+---
+
+## Quick Start
+
+1. **Install Thino** from the Obsidian Community Plugin directory (search for **Thino**).
+2. Open Thino from the ribbon icon or command palette — by default, entries are stored cleanly in your Markdown Journal files (for example `- 12:00 Your fleeting thought #idea`).
+3. Explore the [English Documentation](https://thino.app/docs/en/) or [中文文档](https://thino.app/docs/) for Journal setup, multi-source workflows, queries, and sync.
+
+### Installation Options
+
+| Source | How to install |
+| --- | --- |
+| **Obsidian Community Plugins** *(Recommended)* | Open **Settings → Community plugins → Browse**, search **Thino**, and click Install. |
+| **[PKMer Plugins](https://pkmer.net/obsidian/plugins)** | Install directly via PKMer plugin market (recommended for users in mainland China). |
+| **[GitHub Releases](https://github.com/Quorafind/Obsidian-Thino/releases)** | Download `main.js`, `manifest.json`, and `styles.css` into `<vault>/.obsidian/plugins/obsidian-memos/`. |
+| **BRAT** | Add `Quorafind/Obsidian-Thino` to BRAT for early testing. |
+
+---
 
 ## License & disclosure
 
-- **Closed source**: Thino is commercial, closed-source software, distributed under the [Thino Proprietary License](./LICENSE) (all rights reserved). This repository ships the compiled plugin for the Obsidian community directory.
-- **Payment**: the core capture/list features are free; Pro features (e.g. sync with Thino Web, canvas/table/moments views, local HTTP API, AI features) require a paid license from [thino.pkmer.net](https://thino.pkmer.net/).
-- **Network services**: the plugin contacts remote endpoints only for license verification/activation (PKMer), optional Thino Web sync when you enable it, and optional AI providers you configure yourself (your own API keys). None of your notes are sent anywhere unless you explicitly enable sync or AI features.
->
-> v1's source codebase is still open-source via MIT license, you can visit it here: [v1 source code](https://github.com/Quorafind/Obsidian-Memos/tree/v1).
+> [!warning]
+> Since v2.0.0, Thino (formerly *Obsidian Memos*) is commercial, closed-source software. Core capture features remain free to use, while advanced features require a Pro license.
 
-> [!note]  
-> From version 2.0.0, obsidian-memos is renamed to thino, you can search thino in obsidian plugin market to install it.
->
-> About the reason for the rename, please refer to [here](https://thino.pkmer.net/en/thino).
+- **Closed source**: Thino is commercial, closed-source software distributed under the [Thino Proprietary License](./LICENSE) (all rights reserved). This repository ships the compiled plugin for the Obsidian community directory. The legacy v1 codebase remains open-source under the MIT license at [Quorafind/Obsidian-Memos (v1)](https://github.com/Quorafind/Obsidian-Memos/tree/v1).
+- **Payment**: Core capture, Journal storage, review, image sharing, and code-block queries are free. Pro features (multi-source storage, extra views, Thino Web sync, local HTTP API, Super AI) require a paid license from [thino.app/pro](https://thino.app/pro/) (or [pkmer.cn/products/thino](https://pkmer.cn/products/thino)).
+- **Network services**: The plugin operates locally by default (all bundled UI artwork is loaded offline). It contacts remote endpoints only for license activation/verification (PKMer), optional Thino Web sync when you explicitly connect your account, optional in-app changelog lookup, and optional AI providers configured with your own API keys. None of your notes are sent anywhere unless you explicitly enable sync or AI features.
 
+---
 
+## Community & Support
 
-## Basic Introduction
-
-1. All Thinos are sourced from your notes. If you are using the basic version, then all Thinos originate from your diary files. For more information, please visit [link](https://thino.pkmer.net/en/thino/01_thino-basic/01_thino-basic-tutorial/).
-2. In diary mode, it accesses content under a specified title or the entire text of the diary, parsing it into Thinos. A common format is `- 12:00 abcd`.
-3. Each Thino you input will be inserted at the end of your specified title or at the end of the full text.
-
-You can read thinos from multi-source, please visit [link](https://thino.pkmer.net/en/).
-
-## Additional Features
-
-Please refer to our official documentation website: [link](https://thino.pkmer.net/en/thino).
-  
----  
-
-## How to Use
-
-1. You need to activate the Daily Notes core plugin at a minimum (If you are a thino pro user, you can disable daily notes plugin when you disable the diary mode).
-2. Before using, please configure at least two settings: processing under the specified title in diary mode and inserting under the specified title.
-3. Open Thino, enter content, and click the `noteit` button.
-4. The content you input will be automatically inserted into your diary file.
-
-## Basic Example (Daily Note Mode)
-
-The content you input will be transformed into the following format:
-
-```markdown  
-- 22:15 {your input content}  
-```  
-
-The following markdown text formats will be properly parsed in daily note mode:
-
-```markdown  
-- 19:00 abcd  
-- [ ] 19:00 cdef  
-```  
-  
----  
-
-## CHANGELOG
-
-You can read the changelog from [here](./CHANGELOG.md).
-
-## Pro vs Free
-
-| Features                                                                | Free | Pro |  
-|-------------------------------------------------------------------------|------|-----|  
-| Daily Notes Mode                                                        | ✅    | ✅   |  
-| Thino Share                                                             | ✅    | ✅   |  
-| Global Editor                                                           | ✅    | ✅   |  
-| [Live Preview Editor](https://thino.pkmer.net/en/thino/01_thino-basic/thino-editor/)                      | ✅*   | ✅   |  
-| [Multi Layout](https://thino.pkmer.net/en/thino/01_thino-basic/thino-multi-layout/)                             | ❌    | ✅   |  
-| [Daily Progress Bar](https://thino.pkmer.net/en/thino/01_thino-basic/thino-heatmap/)                       | ❌    | ✅   |  
-| [Custom Suggester for Live Preview Editor](https://thino.pkmer.net/en/thino/01_thino-basic/thino-editor/) | ❌    | ✅   |  
-| [Random Review](https://thino.pkmer.net/en/thino/01_thino-basic/thino-review/)                            | ❌    | ✅   |  
-| [Local Thino Server](https://thino.pkmer.net/en/)                       | ❌    | ✅   | 
-| [Global Capture](https://thino.pkmer.net/en/)                           | ❌    | ✅   |  
-| [Multiple Thino Sources](https://thino.pkmer.net/en/thino/02_thino-advanced/thino-multi-souce/)                   | ❌    | ✅   |  
-
-*: Support for live preview editor is limited in free version.
-
-You can purchase a license to use the following features: [link](https://thino.pkmer.net/en/).
-
-
-## Thino Sync(Not yet available)
-
-**Thino Sync** is a service that allows you to sync your Thinos across devices. It is a paid service. You can purchase a license from [link](https://thino.pkmer.net/en/).
-
-We will not collect any of your data, and we will not be able to access your data.
-
-- If you use Thino(PKMer) Sync, we store your data to provide the service.
-- If your Sync or Publish subscription expires, your data remains stored on our servers for one month, then deleted permanently. If you cancel the subscription yourself, your data is deleted immediately.
-
-
-## How to Install
-
-| Source                                                                  | Description                                                                                                                                                        |  
-|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|  
-| [Obsidian Plugin Market](https://obsidian.md/plugins?id=obsidian-memos) | Install from Obsidian's plugin market.                                                                                                                             |  
-| [PKMer plugins](https://pkmer.cn/products/plugin/pluginMarket/)         | Install from PKMer plugins.                                                                                                                                        |  
-| [GitHub](https://github.com/quorafind/obsidian-thino)                   | Download the latest release. Extract and put the three files (main.js, manifest.json, styles.css) to folder `{{obsidian_vault}}/.obsidian/plugins/Obsidian-Thino`. |  
-| BRAT                                                                    | Add `Quorafind/Obsidian-Thino` to BRAT.                                                                                                                            |  
-
-## Say Thank You
-
-If you like this plugin, please consider buying license to support my work and enthusiasm. You can buy a license from [here](https://thino.pkmer.net/).
+- **Website & Docs**: [thino.app](https://thino.app) · [Documentation](https://thino.app/docs/en/) · [Changelog](https://thino.app/changelog/)
+- **Forum & Discussion**: [forum.pkmer.cn](https://forum.pkmer.cn)
+- **Issues & Feedback**: [Obsidian-Thino Issues](https://github.com/Quorafind/Obsidian-Thino/issues) · [Thino Web Issues](https://github.com/PKM-er/Thino-Web/issues)

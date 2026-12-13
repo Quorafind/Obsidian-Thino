@@ -1,3 +1,21 @@
+# 3.4.0
+
+> [!note]- English
+>
+> ## New
+>
+> - Settings overview: redesigned the Thino settings entry page with the `thino.app` daylight & dusk oil-painting hero header (offline-bundled), live Pro and sync status indicators, 8 quick-jump cards for key settings panels, and refreshed quick links.
+> - Thino Desktop & Web: added a cross-platform spotlight card in the settings overview linking directly to `thino.app`, Thino Web (`my.thino.app`), native Windows & Android downloads, and Obsidian sync settings.
+> - Docs & About: updated documentation and About tab links to the new `thino.app` website and docs portal.
+
+> [!tips]+ 中文
+>
+> ## 新增与优化
+>
+> - 设置总览页焕新：重构 Obsidian 原生设置中的 Thino 总览页，加入随亮暗主题自动切换的 `thino.app` 昼/夜双版油画头图（离线内置），并新增 Pro 与同步实时状态标签、8 项核心设置快捷入口与全新品牌操作区。
+> - 桌面端与网页端入口：在设置总览页新增 Thino 跨端生态卡片，可一键前往 `thino.app` 官网、`my.thino.app` 网页工作台、Windows / Android 客户端下载页或直达同步配置。
+> - 官网与文档更新：将关于页及快捷资源链接统一更新至 `thino.app` 新官网与在线文档体系。
+
 # 3.3.2
 
 > [!note]- English
