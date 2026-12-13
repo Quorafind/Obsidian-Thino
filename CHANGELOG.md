@@ -6,8 +6,9 @@
 >
 > - Settings overview: redesigned the Thino settings entry page with the `thino.app` daylight & dusk oil-painting hero header (offline-bundled, seamlessly blended with Obsidian's active theme), live Pro and sync status indicators, a Thino Desktop & Web spotlight card (`thino.app`, `my.thino.app`, Windows & Android downloads), and 8 quick-jump cards.
 > - Statistics dashboard: redesigned the Statistics page with a lake-reflection writing insights header, 4 KPI Bento cards (total & 7-day delta, current/longest streak, active days, average length & peak hour), smooth area trend charts with a segmented time-range switcher and instant hover tooltips, peak-highlighted bar charts, and a clickable Top 10 horizontal tag ranking that jumps straight to tag filtering.
-> - Review & resurface: refreshed the FSRS Daily Review start and completion cards with theme-blended lake-reflection artwork, replaced hardcoded rating button colors with Obsidian semantic theme tokens, added a 4-grade distribution bar to review stats, and added a clearer "Shuffle" control with pool counter in Random Review.
-> - Changelog, Moments & empty states: redesigned the in-app Changelog view with a hero header, card layout, and fixed locale callout expansion; upgraded the default Moments cover to use the offline daylight/dusk oil painting when no custom background is set; unified empty and loading states across Statistics, Review, Archive, and Recycle Bin.
+> - Review & resurface: refreshed the FSRS Daily Review with centered start/done cards, Obsidian semantic rating buttons, keyboard shortcuts (`1`–`4` to rate, `Enter` to start), card date/age header, and a 4-metric stats panel with retention rate; upgraded Random Review with a centered reading column, `R` shuffle shortcut, and a bottom "Draw another batch" action.
+> - Modern sidebar status & Changelog timeline: redesigned the Modern layout's Thino Status panel into a balanced 2×2 metric Bento grid with full-width active day/hour insight rows; upgraded the desktop Changelog view into a sticky left-rail version timeline while keeping the stacked card layout on mobile; updated default Moments cover to the offline daylight/dusk oil painting and unified empty states.
+> - Editor WYSIWYG Live Preview (Beta): added an opt-in "Pure WYSIWYG Live Preview (Beta)" setting in Settings → Editor that keeps Markdown syntax markers and link URLs steadily hidden at the caret, adds paired backspace guards and a hover link editor tooltip, and hides gutters while preserving 100% of Obsidian and third-party editor plugins.
 
 > [!tips]+ 中文
 >
@@ -15,8 +16,9 @@
 >
 > - 设置总览页焕新：重构 Obsidian 原生设置中的 Thino 总览页，加入随 Obsidian 亮暗主题与全局配色自然融合的 `thino.app` 昼/夜双版油画头图（离线内置）、Pro 与同步实时状态标签、Thino 桌面端与网页端生态卡片（直达 `thino.app`、`my.thino.app` 与 Windows / Android 下载页）以及 8 项核心设置快捷入口。
 > - 统计页全面重构：新增湖畔倒影写作洞察横幅与 4 格 KPI Bento 指标卡（总量与近 7 天新增、当前/最长连续天数、活跃天数、平均字数与高峰时段）；趋势图升级为带面积渐变、分段切换胶囊与即时浮动 Tooltip 的平滑曲线；柱状图自动高亮峰值；热门标签 Top 10 重构为横向排行条，支持点击直接跳转标签筛选。
-> - 每日复习与随机回顾升级：为 FSRS 每日复习启动/完成页加入居中仪式感卡片与统计占比条，将 4 档评分按钮全面改为跟随 Obsidian 语义主题色（告别刺眼硬编码色块）；随机回顾页新增清晰的「换一批」胶囊按钮与回顾池计数。
-> - 更新日志、Moments 与统一空状态：重构插件内更新日志视图并修复中英文折叠块展开逻辑；未设置自定义封面时 Moments 视图默认呈现昼/夜油画封面与毛玻璃操作钮；统一统计、回顾、归档与回收站的空状态和加载视觉。
+> - 每日回顾与随机回顾升级：FSRS 每日回顾新增居中启动/完成卡、跟随 Obsidian 语义主题色的评分按钮、键盘快捷键（`1`–`4` 评分 / `Enter` 开始）、卡片时间纵深条与 4 格统计面板（含良好率）；随机回顾新增居中阅读列、`R` 快捷键与底部「再换一批」按钮。
+> - Modern 状态卡、更新日志时间轴与 Moments 封面：Modern 左侧栏「Thino 状态」重构为对称 2×2 数字微卡 + 通栏活跃日/小时洞察行；桌面端更新日志升级为左侧版本号滚动吸顶时间轴（移动端保持卡片布局）；Moments 默认封面升级为内置昼/夜油画，并统一各页面空状态视觉。
+> - 编辑器所见即所得增强（Beta）：在「设置 → 编辑器」新增可选开关「纯净所见即所得增强（Beta）」，在完整保留 Obsidian 及全部第三方编辑器插件的前提下，实现光标移入不炸开语法符与冗长链接、成对退格守卫、悬浮链接编辑气泡与纯净无干扰书写区。
 
 # 3.3.2
 
