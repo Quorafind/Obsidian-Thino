@@ -9,6 +9,8 @@
 > - Review & resurface: refreshed the FSRS Daily Review with centered start/done cards, Obsidian semantic rating buttons, keyboard shortcuts (`1`–`4` to rate, `Enter` to start), card date/age header, and a 4-metric stats panel with retention rate; upgraded Random Review with a centered reading column, `R` shuffle shortcut, and a bottom "Draw another batch" action.
 > - Modern sidebar status & Changelog timeline: redesigned the Modern layout's Thino Status panel into a balanced 2×2 metric Bento grid with full-width active day/hour insight rows; upgraded the desktop Changelog view into a sticky left-rail version timeline while keeping the stacked card layout on mobile; updated default Moments cover to the offline daylight/dusk oil painting and unified empty states.
 > - Editor WYSIWYG Live Preview (Beta): added an opt-in "Pure WYSIWYG Live Preview (Beta)" setting in Settings → Editor that keeps Markdown syntax markers and link URLs steadily hidden at the caret, adds paired backspace guards and a hover link editor tooltip, and hides gutters while preserving 100% of Obsidian and third-party editor plugins.
+> - Inline card editing: editing a thino now opens directly inside the card across list, grid, masonry, chat, and moments views (with Table cells still using a modal), keeping the top composer dedicated to new notes with isolated draft state and full `Esc` / `Cmd+Enter` support.
+> - Share image rewrite: replaced the Shadow DOM + `MarkdownRenderer` capture flow with Obsidian's native read-only Live Preview editor for instant 0ms real-time preview, paired with a faster on-demand high-DPI PNG exporter and a quick `1× / 2× / 3×` export scale selector.
 
 > [!tips]+ 中文
 >
@@ -19,6 +21,8 @@
 > - 每日回顾与随机回顾升级：FSRS 每日回顾新增居中启动/完成卡、跟随 Obsidian 语义主题色的评分按钮、键盘快捷键（`1`–`4` 评分 / `Enter` 开始）、卡片时间纵深条与 4 格统计面板（含良好率）；随机回顾新增居中阅读列、`R` 快捷键与底部「再换一批」按钮。
 > - Modern 状态卡、更新日志时间轴与 Moments 封面：Modern 左侧栏「Thino 状态」重构为对称 2×2 数字微卡 + 通栏活跃日/小时洞察行；桌面端更新日志升级为左侧版本号滚动吸顶时间轴（移动端保持卡片布局）；Moments 默认封面升级为内置昼/夜油画，并统一各页面空状态视觉。
 > - 编辑器所见即所得增强（Beta）：在「设置 → 编辑器」新增可选开关「纯净所见即所得增强（Beta）」，在完整保留 Obsidian 及全部第三方编辑器插件的前提下，实现光标移入不炸开语法符与冗长链接、成对退格守卫、悬浮链接编辑气泡与纯净无干扰书写区。
+> - 卡片原地直接编辑：列表、网格、瀑布流、聊天、Moments 等主视图均支持在卡片原地直接编辑（窄表格单元格保留弹窗），顶栏专职新建且草稿缓存完全隔离不串台，支持 `Esc` 取消与 `Cmd/Ctrl + Enter` 快捷保存。
+> - 分享卡片引擎重写：彻底移除 Shadow DOM 与 `MarkdownRenderer` 后台截图，改用 Obsidian 原生只读 Live Preview 实现 0ms 实时所见即所得预览，并全新重写按需高速高清 PNG 导出引擎，导出栏新增 `1× / 2× / 3×` 清晰度快选。
 
 # 3.3.2
 
