@@ -51,7 +51,7 @@ Thino 诞生于 Obsidian，让每一条闪念都稳稳落在你自己掌控的�
 
 - **本地优先的 Markdown 存储**：内置 **Journal 周期笔记模式**（支持日 / 周 / 月 / 年粒度，无需依赖第三方周期笔记插件）；Pro 更支持单文件、多文件目录以及 Canvas 整理器等多来源读写。
 - **零阻力的记录体验**：信息流式 Live Preview 实时预览编辑、全局悬浮编辑器、全局快捷键速记、自定义补全，以及本地 HTTP API + **Thino Capture** Chrome 浏览器剪藏扩展。
-- **多视图整理与动态查询**：支持 Modern / Classic / Focus 信息流，以及画廊（Masonry/Gallery）、朋友圈（Moments）、聊天（Chat）、日历（Calendar）、表格（Table）视图；可在任意笔记中用 `thino` 代码块生成列表、表格、词云或图表。
+- **多视图整理与动态查询**：默认提供全新 **Thino 4.0 桌面端同款双栏工作台**（支持可折叠侧栏、昼夜油画统计卡与内嵌热力图，并可随时一键切回 Modern / Classic / Focus 布局），支持画廊（Masonry/Gallery）、朋友圈（Moments）、聊天（Chat）、日历（Calendar）、表格（Table）视图；可在任意笔记中用 `thino` 代码块生成列表、表格、词云或图表。
 - **记忆复习与精美分享**：内置 **FSRS 间隔重复每日复习** 与随机回顾，让碎片灵感重新产生连接；支持将单条或多条笔记导出为高清卡片图片（1×–3× 分辨率可选）。
 - **Super AI（自带密钥）**：基于你自己的大模型与 Embedding API Key，在本地库内实现语义搜索与笔记对话。
 

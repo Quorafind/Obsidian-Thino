@@ -51,7 +51,7 @@ Thino started inside Obsidian so every fleeting thought stays in plain Markdown 
 
 - **Local-first Markdown storage**: Built-in **Journal mode** (daily, weekly, monthly, or yearly notes — no third-party periodic plugin required), plus Pro multi-source support for single file, multi-file folders, and Canvas organizer.
 - **Frictionless capture**: Stream-style Live Preview editor, global floating editor, quick capture hotkeys, custom completions, and local HTTP API with the **Thino Capture** browser extension.
-- **Rich views & queries**: Switch between Modern, Classic, and Focus layouts, plus Masonry/Gallery, Moments, Chat, Calendar, and Table views. Embed dynamic `thino` code-block queries (`list`, `table`, `cloud`, `chart`) anywhere in your vault.
+- **Rich views & queries**: Start in the **Thino 4.0 Desktop Workbench** two-column layout (with collapsible sidebar, oil-painting stats card & heatmap, and one-click switch back to Modern, Classic, or Focus), plus Masonry/Gallery, Moments, Chat, Calendar, and Table views. Embed dynamic `thino` code-block queries (`list`, `table`, `cloud`, `chart`) anywhere in your vault.
 - **Review & share**: Built-in **FSRS spaced-repetition daily review** and random resurface to turn fleeting notes into lasting ideas; export polished note cards as crisp images (1×–3× scale).
 - **Super AI (BYOK)**: Semantic search and conversational Q&A over your own notes using your own OpenAI-compatible / embedding providers.
 
