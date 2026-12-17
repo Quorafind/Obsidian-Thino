@@ -1,3 +1,27 @@
+# 4.0.2
+
+> [!note]- English
+>
+> ## Fixes
+>
+> - Onboarding: the options no longer cover the Next step button. The steps now scroll inside the card while the step buttons stay at the bottom, including in narrow or short panes, where the guide could not be scrolled before.
+> - Onboarding: on phones with Obsidian's floating navigation bar, the bar no longer covers the Next step and Skip buttons, and the text fields show a visible box again.
+>
+> ## Changes
+>
+> - Onboarding: redesigned in the 4.0 style, with an oil-painting header and step progress, a profile preview with a painted cover, layout cards with miniature previews, and a status card for the daily notes plugin.
+
+> [!tips]+ 中文
+>
+> ## 修复
+>
+> - 新手引导：选项不再遮挡“下一步”按钮。各步骤内容改为在卡片内滚动，步骤按钮固定在底部；在较窄或较矮的窗格中也是如此，此前这些情况下引导无法滚动。
+> - 新手引导：在使用 Obsidian 悬浮导航栏的手机上，导航栏不再遮住“下一步”和“跳过”按钮，文本输入框也重新显示边框。
+>
+> ## 变更
+>
+> - 新手引导：改为 4.0 风格，包括油画头图与步骤进度、油画封面的个人资料预览、带缩略预览的布局卡片，以及日记插件状态卡片。
+
 # 4.0.1
 
 > [!note]- English
