@@ -1,3 +1,27 @@
+# 4.0.1
+
+> [!note]- English
+>
+> ## New
+>
+> - Editor: drag the composer's bottom edge to make it taller or shorter (the top edge when the editor sits at the bottom). Text can still grow past that height before it scrolls, the size is remembered on each device, and double-clicking the edge resets it.
+>
+> ## Fixes
+>
+> - Search: in the 4.0 layout, the filter panel opened from the arrow in the sidebar search box now appears as a card under the search box, instead of as unstyled text along the right edge of the window.
+> - Local storage: drafts, caches and view preferences are now kept per vault. In current Obsidian versions Thino did not pick up the vault ID, so vaults on the same device shared them.
+
+> [!tips]+ 中文
+>
+> ## 新增
+>
+> - 编辑器：拖动输入框底边即可调整高度（编辑器位于底部时拖动顶边）。内容更多时仍会继续长高再滚动；高度按设备记住，双击边缘恢复默认。
+>
+> ## 修复
+>
+> - 搜索：4.0 布局中，侧栏搜索框右侧箭头打开的筛选面板现在显示为搜索框下方的卡片，不再以无样式文字出现在窗口最右侧。
+> - 本地存储：草稿、缓存与视图偏好改为按库分别保存。此前在新版 Obsidian 中未能取得库的 ID，同一设备上的多个库会共用这些数据。
+
 # 4.0.0
 
 > [!note]- English
