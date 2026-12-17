@@ -1,0 +1,3625 @@
+/* Thino · focus layout, CSS snippet for Thino 4.0.0.
+   Copy into <vault>/.obsidian/snippets/ and enable it under
+   Settings → Appearance → CSS snippets. */
+/* =========================================================
+   Thino · Focus layout
+   -------------------------------------------------------------
+   A full reproduction of the "Focus view" design from
+   /thino-focus (desktop + mobile). Warm OKLCH palette, Fraunces
+   italic display type, compact sidebar with chip tags, hero
+   composer, diary-style stream, collapsible sidebar in narrow
+   desktop leaves, and bottom FAB on mobile.
+   ========================================================= */
+body {
+  --thino-snippet-focus: 1;
+}
+/* ---------- Palette & tokens ----------
+   Scope all variables to the thino_view root so Focus does not
+   leak into the rest of Obsidian. Classic/Modern keep using
+   their own --memos-* tokens.
+*/
+div[data-type='thino_view'].thino-layout-focus {
+  --thino-focus-bg: oklch(97% 0.012 70);
+  --thino-focus-bg-2: oklch(94% 0.014 70);
+  --thino-focus-card: oklch(99% 0.006 70);
+  --thino-focus-ink: oklch(22% 0.01 60);
+  --thino-focus-ink-2: oklch(45% 0.012 60);
+  --thino-focus-ink-3: oklch(62% 0.012 60);
+  --thino-focus-rule: oklch(88% 0.012 60);
+  --thino-focus-rule-2: oklch(92% 0.01 60);
+  --thino-focus-accent: oklch(58% 0.14 40);
+  --thino-focus-accent-soft: oklch(92% 0.05 40);
+  --thino-focus-success: oklch(55% 0.1 150);
+  --thino-focus-l1: oklch(88% 0.06 145);
+  --thino-focus-l2: oklch(75% 0.1 150);
+  --thino-focus-l3: oklch(60% 0.13 150);
+  --thino-focus-l4: oklch(45% 0.14 150);
+  --thino-focus-serif: 'Fraunces', 'Source Han Serif SC', Georgia, serif;
+  --thino-focus-sans: 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --thino-focus-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --thino-focus-shadow-sm: 0 1px 2px oklch(20% 0 0 / 0.04), 0 1px 1px oklch(20% 0 0 / 0.03);
+  --thino-focus-shadow-md: 0 2px 6px oklch(20% 0 0 / 0.06), 0 8px 24px oklch(20% 0 0 / 0.04);
+  --thino-focus-shadow-lg: 0 6px 16px oklch(20% 0 0 / 0.08), 0 24px 60px oklch(20% 0 0 / 0.08);
+}
+/* Dark mode adaptation — keeps the warm tint but inverts luminance */
+.theme-dark div[data-type='thino_view'].thino-layout-focus {
+  --thino-focus-bg: oklch(16% 0.01 60);
+  --thino-focus-bg-2: oklch(20% 0.012 60);
+  --thino-focus-card: oklch(22% 0.012 60);
+  --thino-focus-ink: oklch(92% 0.01 60);
+  --thino-focus-ink-2: oklch(78% 0.012 60);
+  --thino-focus-ink-3: oklch(58% 0.012 60);
+  --thino-focus-rule: oklch(30% 0.012 60);
+  --thino-focus-rule-2: oklch(25% 0.01 60);
+  --thino-focus-accent: oklch(72% 0.14 40);
+  --thino-focus-accent-soft: oklch(35% 0.06 40);
+}
+/* ---------- View shell ---------- */
+div[data-type='thino_view'].thino-layout-focus .view-content {
+  padding: 0;
+  background: var(--thino-focus-bg);
+  color: var(--thino-focus-ink);
+  /* Establish an inline-size container so the narrow-desktop rule
+     below can react to leaf width, not window width. */
+  container-type: inline-size;
+  container-name: thino-focus;
+}
+div[data-type='thino_view'].mobile-view.thino-layout-focus .view-content {
+  padding: 0;
+}
+/* Hide the built-in Obsidian view header frame visually — the
+   Focus design supplies its own topbar via page-wrapper content. */
+div[data-type='thino_view'].thino-layout-focus .view-header {
+  background: var(--thino-focus-bg);
+}
+/* ---------- Page wrapper (app shell) ----------
+   `home.less` excludes `.focus` from its width-clamp selectors
+   (`memos-*-view:not(.focus)`), so the focus theme inherits the
+   plain `#page-wrapper { width: 100% }` rule. No `!important`
+   overrides needed here. */
+div[data-type='thino_view'] .focus#page-wrapper {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  margin-top: 0;
+  background: var(--thino-focus-bg);
+  gap: 0;
+  position: relative;
+}
+div[data-type='thino_view'] .focus#page-wrapper > .content-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  background: var(--thino-focus-bg);
+  flex-grow: 1;
+  min-width: 0;
+  gap: 0;
+}
+/* Desktop (incl. narrow desktop): interior padding so the hero card self-centers */
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper:is(
+    .memos-chat-view,
+    .memos-list-view,
+    .memos-table-view,
+    .memos-calendar-view,
+    .memos-waterfall-view,
+    .memos-moments-view
+  ) > .content-wrapper {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+/* Sidebar: flush against the left edge of the view, no outer margin */
+div[data-type='thino_view'].thino-layout-focus .view-content {
+  padding: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+  margin-left: 0;
+  left: 0;
+}
+/* ---------- Sidebar ---------- */
+div[data-type='thino_view'].thino-layout-focus:not(.mobile-view):not(.phone-view) .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+  width: 260px;
+  min-width: 260px;
+  border-right: 1px solid var(--thino-focus-rule);
+  background: var(--thino-focus-bg);
+  padding: 20px 16px 16px;
+  gap: 18px;
+  transition: width 0.35s cubic-bezier(0.7, 0.1, 0.2, 1), min-width 0.35s cubic-bezier(0.7, 0.1, 0.2, 1), transform 0.35s ease, opacity 0.25s ease;
+}
+/* Hide the right sidebar/StatusItem—focus is single column */
+div[data-type='thino_view'].thino-layout-focus .focus#page-wrapper .memos-sidebar-wrapper.right-sidebar {
+  display: none;
+}
+/* Brand/user header → brand mark strip */
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container {
+  height: auto;
+  padding: 0 0 4px;
+  gap: 10px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container {
+  padding: 0 4px;
+  margin-bottom: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container {
+  gap: 10px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-icon {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  --icon-size: 15px;
+  border-radius: 7px;
+  background-color: var(--thino-focus-ink);
+  color: var(--thino-focus-bg);
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-weight: 600;
+  box-shadow: none;
+  border: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info {
+  gap: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info > .username-container {
+  gap: 4px;
+  align-items: center;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info > .username-container > .username-text {
+  font-family: var(--thino-focus-serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info > .username-container > .username-container::after,
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info > .username-container > .user-pro-badge {
+  /* tiny accent dot next to brand name */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info .thino-user-quote {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .status-text-container {
+  display: none;
+}
+/* A decorative accent dot after the username — mirrors the design's
+   `.brand-dot`. We attach it as a pseudo on the username container. */
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container .username-container::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--thino-focus-accent);
+  display: inline-block;
+  margin-left: 2px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+/* Hide the PRO badge inside the brand row (keeps visual minimalism) */
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container .user-pro-badge {
+  display: none;
+}
+/* Path entry + Query list → "filters" section */
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper {
+  padding: 0 4px 4px;
+  gap: 4px;
+  background: transparent;
+  border: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .title-text,
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-header {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--thino-focus-ink-3);
+  font-weight: 500;
+  padding: 0 4px 4px;
+  margin-bottom: 4px;
+}
+/* Saved queries → same chip look as tags/paths (compact, 13px, 5/8 padding).
+   The default 40px-tall / 0-16px-padded row is too chunky for the
+   focus sidebar where everything else is ~28px tall. */
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container {
+  gap: 2px;
+  margin-bottom: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container {
+  height: auto;
+  min-height: 28px;
+  padding: 5px 8px;
+  margin-top: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--thino-focus-ink-2);
+  background: transparent;
+  transition: background-color 0.15s;
+  line-height: 1.35;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container.active {
+  background: var(--thino-focus-accent-soft);
+  color: var(--thino-focus-ink);
+  font-weight: 500;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container > .query-text-container {
+  line-height: 1.35;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container > .query-text-container > .icon-text {
+  --icon-size: 14px;
+  margin-right: 6px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container > .btns-container > .action-btn {
+  width: 20px;
+  height: 20px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .queries-wrapper > .queries-container > .query-item-container > .btns-container > .action-btn:hover {
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper > .path-entry-container {
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--thino-focus-ink-2);
+  gap: 8px;
+  border: none;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper > .path-entry-container:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper > .path-entry-container.active {
+  background: var(--thino-focus-accent-soft);
+  color: var(--thino-focus-ink);
+}
+/* Tag list → vertical list with overflow handling.
+   Constrain the height so long tag lists scroll inside the sidebar
+   instead of pushing the heatmap below the fold. Custom thin
+   scrollbar keeps the chrome minimal. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper {
+  padding: 0 4px;
+  flex-grow: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Fade the bottom edge so the last visible tag hints at more */
+  position: relative;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  padding-right: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container:hover {
+  scrollbar-color: var(--thino-focus-rule) transparent;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container::-webkit-scrollbar {
+  width: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container:hover::-webkit-scrollbar-thumb {
+  background: var(--thino-focus-rule);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background: linear-gradient(to bottom, transparent, var(--thino-focus-bg));
+  pointer-events: none;
+}
+/* Mobile drawer: tags wrap as chips (covered later); reset scroll */
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper {
+  padding: 0 4px;
+  flex-grow: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container {
+  gap: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: transparent;
+  gap: 8px;
+  color: var(--thino-focus-ink-2);
+  font-size: 13px;
+  transition: background-color 0.15s;
+  border: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container .tag-text-container {
+  color: inherit;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container .tag-text-container .tag-btn {
+  color: inherit;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container .tag-count {
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container.active,
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .tag-item-container.is-active {
+  background: var(--thino-focus-accent-soft);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-wrapper > .tags-container .subtags-container {
+  border-left-color: var(--thino-focus-rule);
+}
+/* Heatmap → compact strip inside sidebar.
+   React generates 84 cells (tableConfig 12 cols x 7 rows) with
+   `grid-auto-flow: column`, so the grid must stay at 12 cols. */
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper {
+  height: auto;
+  padding: 0 4px 6px !important;
+  gap: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .day-tip-text-container {
+  display: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map {
+  width: 100%;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background-color: var(--thino-focus-rule-2);
+  margin-bottom: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L1-bg {
+  background-color: var(--memos-stat-day-L1-bg, var(--thino-focus-l1));
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L2-bg {
+  background-color: var(--memos-stat-day-L2-bg, var(--thino-focus-l2));
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L3-bg {
+  background-color: var(--memos-stat-day-L3-bg, var(--thino-focus-l3));
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L4-bg {
+  background-color: var(--memos-stat-day-L4-bg, var(--thino-focus-l4));
+}
+/* Daily progress/calendar picker → muted presentation */
+div[data-type='thino_view'].thino-layout-focus .focus .usage-daily-progress-wrapper {
+  margin-left: 0;
+  padding: 0 4px;
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .usage-daily-progress-wrapper .daily-progress-bar {
+  background-color: var(--thino-focus-rule-2);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .usage-daily-progress-wrapper .daily-progress-bar .daily-progress-bar-inner {
+  background-color: var(--memos-stat-day-L2-bg, var(--thino-focus-l2));
+}
+/* Hide the basic date-picker (heavy) in the focus sidebar */
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper .heatmap-date-picker-wrapper {
+  display: none;
+}
+/* ---------- Topbar (section header) ---------- */
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--thino-focus-rule);
+  background: var(--thino-focus-bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container > .title-text,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container > .title-text {
+  font-family: var(--thino-focus-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-view-switcher-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-view-switcher-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .thino-inline-filter-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .thino-inline-filter-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .refresh-icon,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .refresh-icon {
+  color: var(--thino-focus-ink-2);
+  background-color: transparent !important;
+  border-color: var(--thino-focus-rule) !important;
+  transition: all 0.15s;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-review-entry-wrapper:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-review-entry-wrapper:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-view-switcher-wrapper:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-view-switcher-wrapper:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .thino-inline-filter-wrapper:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .thino-inline-filter-wrapper:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .refresh-icon:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .refresh-icon:hover {
+  background-color: var(--thino-focus-bg-2) !important;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .search-bar-container .search-bar-inputer,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .search-bar-container .search-bar-inputer {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .search-bar-container .search-bar-inputer:focus-within,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .search-bar-container .search-bar-inputer:focus-within {
+  border-color: var(--thino-focus-rule);
+}
+/* ---------- Hero wrap (desktop) ----------
+   Wraps FocusDateLine + MemoEditor so the pair can shrink together
+   when the stream scrolls past ~40px. Mirrors `.hero-wrap.sticky`
+   from Thino Focus.html — the wrap is already visually pinned
+   (it sits above `.memolist-wrapper`, which is the only scroll
+   container), so all we need is the shrunk-state collapse. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap {
+  display: contents;
+  /* When the stream is scrolled, compact the hero into a thin bar:
+     - drop the italic display prompt
+     - hide the date strip
+     - collapse editor min-heights + typography
+     - slim the toolbar
+     A frosted translucent card makes the shrunk hero feel pinned. */
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .thino-focus-date-line {
+  display: none;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper {
+  padding: 8px 18px 10px;
+  border-top: 1px solid var(--thino-focus-rule);
+  border-radius: 12px;
+  background: oklch(99% 0.006 70 / 0.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  /* No margin-top: keep the editor flush with where the date line
+         returns. The date line toggles `display: none`/`block` instantly,
+         so an 8px shrunk-only margin would briefly leave a visible seam
+         between the snapped-back date line and the still-animating
+         editor on scroll-up. */
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper::before {
+  font-size: 15px;
+  margin: 0 0 4px;
+  opacity: 0.7;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper .common-editor-wrapper .common-editor-inputer {
+  min-height: 34px;
+  font-size: 14px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper:focus-within .common-editor-inputer,
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper.edit-ing .common-editor-inputer {
+  min-height: 80px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper .common-tools-wrapper {
+  padding-top: 6px;
+  margin-top: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper .common-tools-wrapper .common-tools-container .action-btn {
+  width: 28px;
+  height: 28px;
+}
+.theme-dark div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-hero-wrap.is-shrunk .memo-editor-wrapper {
+  background: oklch(22% 0.012 60 / 0.88);
+}
+/* ---------- Hero composer ----------
+   Date line (sibling above) + editor card must read as ONE hero.
+   Both share max-width, card fill, side padding, and border; the
+   card always drops its top border + top radius because `FocusDateLine`
+   is always rendered above it in focus theme (an intermediate
+   `.memo-show-editor-button` can sit between them, so we cannot
+   rely on the `+` adjacent-sibling selector). */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto 10px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  padding: 10px 26px 14px;
+  box-shadow: var(--thino-focus-shadow-md);
+  /* Clip the shadow at the top so the seam with the date strip is invisible */
+  clip-path: inset(0 -30px -30px -30px);
+  /* Transition only non-seam properties. `border-top`, `border-radius`
+     and `margin` snap instantly so they realign with the date line the
+     moment `is-shrunk` toggles — the date line itself is
+     `display: none`/`block` (uninterpolatable), and any 400ms animation
+     on seam props leaves a visible gap on scroll-up. */
+  transition: padding 0.4s cubic-bezier(0.7, 0.1, 0.2, 1), background 0.4s cubic-bezier(0.7, 0.1, 0.2, 1), box-shadow 0.4s cubic-bezier(0.7, 0.1, 0.2, 1), backdrop-filter 0.4s cubic-bezier(0.7, 0.1, 0.2, 1), -webkit-backdrop-filter 0.4s cubic-bezier(0.7, 0.1, 0.2, 1), border-color 0.4s cubic-bezier(0.7, 0.1, 0.2, 1);
+  position: relative;
+  /* Italic display prompt */
+  /* Dim the prompt once editor has content */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:focus-within,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper.edit-ing {
+  /* box-shadow: var(--thino-focus-shadow-lg); */
+  border-color: oklch(80% 0.015 60);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper::before {
+  content: 'Today, I’m thinking…';
+  display: block;
+  font-family: var(--thino-focus-serif);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--thino-focus-ink);
+  margin: 0 0 12px;
+  opacity: 1;
+  transition: opacity 0.25s;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:focus-within::before,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper.edit-ing::before {
+  opacity: 0.35;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-editor-wrapper {
+  border: none;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-editor-wrapper .common-editor-inputer {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--thino-focus-ink);
+  min-height: 88px;
+  padding: 0;
+  transition: min-height 0.3s ease;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:focus-within .common-editor-inputer,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper.edit-ing .common-editor-inputer {
+  min-height: 180px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 12px;
+  margin-top: 10px;
+  border-top: 1px solid var(--thino-focus-rule-2);
+  /* Location chip — remove base padding, keep natural chip size */
+  /* Split-line is a visual divider, not a real button */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--thino-focus-ink-2);
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, color 0.15s;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.location-wrapper {
+  width: auto;
+  height: auto;
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.location-wrapper:hover {
+  background: var(--thino-focus-bg-2);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.split-line {
+  width: auto;
+  height: 100%;
+  padding: 0;
+  background: transparent !important;
+  cursor: default;
+  box-shadow: none;
+  border-radius: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.split-line:hover {
+  background: transparent !important;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .btn.confirm-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .confirm-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn {
+  background: var(--thino-focus-ink);
+  color: var(--thino-focus-bg);
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-family: var(--thino-focus-serif);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  height: auto;
+  min-width: 72px;
+  width: auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px oklch(20% 0 0 / 0.12);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .btn.confirm-btn:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .confirm-btn:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn:hover {
+  background: oklch(30% 0.015 60);
+  color: var(--thino-focus-bg);
+}
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .btn.confirm-btn,
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .confirm-btn,
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn {
+  background: var(--thino-focus-ink);
+  color: var(--thino-focus-bg);
+}
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .btn.confirm-btn:hover,
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .confirm-btn:hover,
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn:hover {
+  background: oklch(82% 0.015 60);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.cancel-btn {
+  background: transparent;
+  color: var(--thino-focus-ink-2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  width: auto;
+  height: auto;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.cancel-btn:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+/* ---------- Stream (memo list) ---------- */
+div[data-type='thino_view'].thino-layout-focus .focus .memolist-wrapper {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px 0 80px;
+  background: transparent;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memolist-wrapper .memolist-container {
+  background: transparent;
+  padding: 0;
+}
+/* Single memo → diary row */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--thino-focus-rule-2);
+  border-radius: 0;
+  padding: 14px 4px 12px;
+  margin-bottom: 0;
+  box-shadow: none;
+  transition: background 0.15s;
+  /* pinned variant */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper:hover {
+  background: transparent;
+  border-color: var(--thino-focus-rule-2);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper {
+  color: var(--thino-focus-ink-3);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .time-text,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .source-text {
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-content-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-content-text a.tag {
+  color: var(--thino-focus-accent);
+  font-weight: 500;
+  background: transparent;
+  padding: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinning,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned {
+  background: linear-gradient(to right, oklch(97% 0.025 75), transparent 40%);
+  border-radius: 8px;
+  padding-left: 10px;
+  margin-left: -10px;
+}
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned,
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinning,
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned {
+  background: linear-gradient(to right, oklch(26% 0.03 40), transparent 40%);
+}
+/* ---------- Sidebar scrollbar tweaks (subtle) ---------- */
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper:hover::-webkit-scrollbar-thumb {
+  background: var(--thino-focus-rule);
+  border-radius: 2px;
+}
+/* ---------- Narrow desktop: auto-collapse sidebar ----------
+   Only collapse when the leaf is genuinely too cramped to fit a
+   260px sidebar + 600px of content. Previously this fired at
+   760px (same as hero width), which caused the sidebar to vanish
+   in most sidebar-leaf setups. 560px is a realistic threshold.
+*/
+@container thino-focus (max-width: 560px) {
+  div[data-type='thino_view'].thino-layout-focus:not(.mobile-view) .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-right: none;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  div[data-type='thino_view'].thino-layout-focus:not(.mobile-view) .focus#page-wrapper > .content-wrapper {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+/* Fallback media query for engines that do not honor container
+   queries on Obsidian views. Uses viewport width; only triggers on
+   true mobile-sized windows. */
+@media (max-width: 560px) {
+  div[data-type='thino_view'].thino-layout-focus:not(.mobile-view) .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-right: none;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+}
+/* Defensive sidebar sizing — mirrors the `:has()` rule above but drops
+   the outer `:has(.focus)` test. Some rendering paths don't match the
+   outer pseudo-class immediately on mount; this guarantees the 260px
+   column is in place the moment `.focus` is on page-wrapper. */
+div[data-type='thino_view']:not(.mobile-view) .focus#page-wrapper > .memos-sidebar-wrapper.left-sidebar {
+  width: 260px;
+  min-width: 260px;
+  border-right: 1px solid var(--thino-focus-rule, oklch(88% 0.012 60));
+  background: var(--thino-focus-bg, oklch(97% 0.012 70));
+  padding: 20px 16px 16px;
+  gap: 18px;
+}
+/* When the user explicitly reveals the sidebar (mobile-show-sidebar
+   class toggles on body) in a narrow desktop, slide it back in. */
+body.mobile-show-sidebar div[data-type='thino_view'].thino-layout-focus:not(.mobile-view) .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+  width: 260px;
+  min-width: 260px;
+  opacity: 1;
+  pointer-events: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-right: 1px solid var(--thino-focus-rule);
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  z-index: 30;
+  box-shadow: var(--thino-focus-shadow-lg);
+  background: var(--thino-focus-bg);
+}
+/* ---------- Mobile (phone-only content layout) ---------- */
+/* How much of a phone view's bottom edge is covered (issue #923). With the
+   floating navbar (and in auto full screen) Obsidian pins the navbar over the
+   view with position: fixed and publishes its footprint as
+   --view-bottom-spacing; in the classic layout the navbar sits below the view
+   and only the safe area matters. Outside those two modes Obsidian sets
+   --view-bottom-spacing to a unitless 0, which would invalidate max()/calc()
+   with lengths — hence the mode-scoped declaration instead of one max(). */
+body {
+  --thino-phone-bottom-inset: var(--safe-area-inset-bottom, 0px);
+}
+body.is-phone.is-floating-nav,
+body.is-phone.auto-full-screen {
+  --thino-phone-bottom-inset: max(var(--safe-area-inset-bottom, 0px), var(--view-bottom-spacing, 0px));
+}
+div[data-type='thino_view'].phone-view .focus#page-wrapper {
+  background: var(--thino-focus-bg);
+  padding: 0;
+  border-radius: 0;
+}
+div[data-type='thino_view'].phone-view .focus#page-wrapper > .content-wrapper {
+  padding: 0;
+  width: 100%;
+  background: var(--thino-focus-bg);
+}
+/* Drawer: slide-in from left (matches overall mobile behavior) */
+div[data-type='thino_view'].mobile-view.focus-mobile .memos-sidebar-wrapper.left-sidebar,
+div[data-type='thino_view'].mobile-view .focus .memos-sidebar-wrapper.left-sidebar {
+  background: var(--thino-focus-bg);
+  width: 320px;
+  padding: 0 0 40px;
+}
+div[data-type='thino_view'].mobile-view.focus-mobile .memos-sidebar-wrapper.left-sidebar .tags-wrapper,
+div[data-type='thino_view'].mobile-view .focus .memos-sidebar-wrapper.left-sidebar .tags-wrapper,
+div[data-type='thino_view'].mobile-view.focus-mobile .memos-sidebar-wrapper.left-sidebar .queries-wrapper,
+div[data-type='thino_view'].mobile-view .focus .memos-sidebar-wrapper.left-sidebar .queries-wrapper,
+div[data-type='thino_view'].mobile-view.focus-mobile .memos-sidebar-wrapper.left-sidebar .path-entry-wrapper,
+div[data-type='thino_view'].mobile-view .focus .memos-sidebar-wrapper.left-sidebar .path-entry-wrapper {
+  background-color: unset;
+  padding: 8px 20px 14px;
+  width: 100%;
+  max-width: 100%;
+}
+/* Mobile topbar */
+div[data-type='thino_view'].phone-view .focus .section-header-container,
+div[data-type='thino_view'].phone-view .focus .memos-header-container {
+  padding: 14px 20px 10px;
+}
+/* Mobile stream — edge-to-edge padding, a bit tighter. The bottom padding
+   clears the FAB, which is lifted by the same inset. */
+div[data-type='thino_view'].phone-view .focus .memolist-wrapper {
+  padding: 0 20px calc(120px + var(--thino-phone-bottom-inset, 0px));
+}
+/* ---------- Mobile stream meta (Screen A) ----------
+   Big italic serif "今天 ▾" on left; stacked stats lines on right.
+   Follows `.m-meta` from Thino Focus Mobile.html. */
+.thino-focus-mobile-meta {
+  padding: 10px 20px 10px;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.thino-focus-mobile-meta .thino-focus-mobile-meta-today {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--thino-focus-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  display: inline-flex;
+  align-items: baseline;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: none;
+}
+.thino-focus-mobile-meta .thino-focus-mobile-meta-today:hover,
+.thino-focus-mobile-meta .thino-focus-mobile-meta-today:focus,
+.thino-focus-mobile-meta .thino-focus-mobile-meta-today:focus-visible,
+.thino-focus-mobile-meta .thino-focus-mobile-meta-today:focus-within,
+.thino-focus-mobile-meta .thino-focus-mobile-meta-today:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--thino-focus-ink);
+}
+.thino-focus-mobile-meta .thino-focus-mobile-meta-caret {
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-size: 14px;
+  color: var(--thino-focus-ink-3);
+  margin-left: 6px;
+  font-weight: 500;
+}
+.thino-focus-mobile-meta .thino-focus-mobile-meta-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-family: var(--thino-focus-sans);
+  font-size: 12px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+}
+.thino-focus-mobile-meta .thino-focus-mobile-meta-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.thino-focus-mobile-meta .thino-focus-mobile-meta-row em {
+  font-family: var(--thino-focus-mono);
+  font-style: normal;
+  color: var(--thino-focus-ink);
+  font-weight: 500;
+  font-size: 13px;
+}
+/* ---------- Mobile heat strip card (Screen A) ----------
+   52 weeks × 7 days = 364 cells. Matches `.m-heat .strip`.
+   GitHub-style green palette per prototype, independent of the
+   warm beige page palette. */
+.thino-focus-mobile-heat {
+  padding: 0 20px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.thino-focus-mobile-heat-strip {
+  display: grid;
+  grid-template-columns: repeat(52, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 10px;
+  width: 100%;
+}
+.thino-focus-mobile-heat-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: oklch(92% 0.01 140);
+}
+.thino-focus-mobile-heat-cell.l1 {
+  background: oklch(85% 0.09 145);
+}
+.thino-focus-mobile-heat-cell.l2 {
+  background: oklch(72% 0.14 145);
+}
+.thino-focus-mobile-heat-cell.l3 {
+  background: oklch(58% 0.16 145);
+}
+.thino-focus-mobile-heat-cell.l4 {
+  background: oklch(42% 0.15 145);
+}
+.theme-dark .thino-focus-mobile-heat-cell {
+  background: oklch(28% 0.01 140);
+}
+.theme-dark .thino-focus-mobile-heat-cell.l1 {
+  background: oklch(40% 0.09 145);
+}
+.theme-dark .thino-focus-mobile-heat-cell.l2 {
+  background: oklch(55% 0.14 145);
+}
+.theme-dark .thino-focus-mobile-heat-cell.l3 {
+  background: oklch(68% 0.16 145);
+}
+.theme-dark .thino-focus-mobile-heat-cell.l4 {
+  background: oklch(80% 0.15 145);
+}
+/* Mobile memo density */
+div[data-type='thino_view'].phone-view .focus .memo-wrapper {
+  padding: 12px 0;
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-content-text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* Mobile memo-editor as modal-like panel (fullscreen compose) */
+div[data-type='thino_view'].phone-view .focus .memo-editor-wrapper {
+  margin: 0;
+  max-width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  padding: 10px 20px 14px;
+}
+div[data-type='thino_view'].phone-view .focus .memo-editor-wrapper::before {
+  font-size: 22px;
+}
+/* ---------- Floating composer FAB (mobile) ----------
+   Anchor to the view wrapper so the pill tracks the scrollable
+   column, not the window. The `button` defaults need aggressive
+   overrides because Obsidian's base button styles would otherwise
+   strip the dark fill. */
+div[data-type='thino_view'] {
+  position: relative;
+}
+.thino-focus-fab {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  height: 64px;
+  bottom: calc(88px + var(--safe-area-inset-bottom, 0px));
+  background: var(--thino-focus-ink) !important;
+  color: var(--thino-focus-bg) !important;
+  border-radius: 16px !important;
+  padding: 14px 18px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px oklch(20% 0 0 / 0.22), 0 2px 6px oklch(20% 0 0 / 0.1) !important;
+  z-index: 40;
+  border: none !important;
+  outline: none !important;
+  cursor: pointer;
+  font-family: inherit;
+  width: auto;
+  min-height: 0;
+  pointer-events: auto;
+}
+.thino-focus-fab:hover {
+  background: var(--thino-focus-ink) !important;
+  box-shadow: 0 10px 28px oklch(20% 0 0 / 0.26), 0 3px 8px oklch(20% 0 0 / 0.12) !important;
+}
+.thino-focus-fab-prompt {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 15px;
+  flex: 1;
+  text-align: left;
+  color: oklch(85% 0.01 60) !important;
+  line-height: 1.2;
+}
+.thino-focus-fab-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--thino-focus-accent);
+  display: grid;
+  place-items: center;
+  color: white !important;
+  flex-shrink: 0;
+}
+.thino-focus-fab-send svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+/* Hide FAB when the global composer is open */
+div[data-type='thino_view'].thino-layout-focus .memo-editor-wrapper.fullscreen-editor ~ * .thino-focus-fab {
+  display: none;
+}
+/* Hide duplicate memo-show-editor-button (FAB replaces it) on phone-focus */
+div[data-type='thino_view'].phone-view .focus .memo-show-editor-button {
+  display: none;
+}
+/* Hide the built-in scroll-to-top pill on phone-focus — the FAB owns
+   the bottom-right zone and the prototype has no "Top ↑" affordance. */
+div[data-type='thino_view'].phone-view.thino-layout-focus .scroll-to-bottom-button {
+  display: none !important;
+}
+/* ---------- Mobile compose top bar (Screen B) ----------
+   `[close ✕]  <新想法 · Draft>  [保存]` row above the fullscreen
+   editor on mobile focus. Only rendered by Home.tsx when focus
+   theme + mobile + globalEditorShown. */
+.thino-focus-mobile-compose-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px 10px;
+  background: var(--thino-focus-bg);
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-close {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--thino-focus-bg-2);
+  border: none;
+  display: grid;
+  place-items: center;
+  color: var(--thino-focus-ink-2);
+  cursor: pointer;
+  padding: 0;
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-close svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-close:active {
+  background: var(--thino-focus-rule);
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-title {
+  flex: 1;
+  text-align: center;
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-title-sep,
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-title-sub {
+  color: var(--thino-focus-ink-3);
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-save {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  font-family: var(--thino-focus-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--thino-focus-accent);
+  padding: 6px 10px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+}
+.thino-focus-mobile-compose-bar .thino-focus-mobile-compose-save:active {
+  opacity: 0.7;
+}
+/* Pair with fullscreen editor on mobile-focus: hide the editor's
+   own close/maximize chrome since the compose bar handles it. */
+body.is-mobile .memo-editor-wrapper.fullscreen-editor .memo-preview-btn,
+body.is-mobile .memo-editor-wrapper.fullscreen-editor .memo-fullscreen-btn,
+body.is-mobile .memo-editor-wrapper.fullscreen-editor .memo-close-btn {
+  display: none;
+}
+/* ---------- Theme-dark tweaks ---------- */
+.theme-dark div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper {
+  background: var(--thino-focus-card);
+  border-color: var(--thino-focus-rule);
+}
+.theme-dark div[data-type='thino_view'].thino-layout-focus .thino-focus-fab {
+  background: var(--thino-focus-card);
+  color: var(--thino-focus-ink);
+}
+.theme-dark div[data-type='thino_view'].thino-layout-focus .thino-focus-fab .thino-focus-fab-prompt {
+  color: var(--thino-focus-ink-2);
+}
+/* =========================================================
+   Hero composer — date line (top strip of the hero card)
+   Mirrors `.hero .date` in the design reference, implemented as
+   a sibling element that visually fuses into the editor card
+   below it (shared card fill, border, and side padding).
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-date-line {
+  max-width: 760px;
+  width: 100%;
+  margin: 24px auto 0;
+  padding: 14px 26px 6px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  box-shadow: var(--thino-focus-shadow-md);
+  /* Clip the shared shadow so it appears as one card with the editor */
+  clip-path: inset(-30px -30px 0 -30px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--thino-focus-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-date-line .thino-focus-date-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--thino-focus-accent);
+  flex-shrink: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-date-line .thino-focus-date-sep {
+  color: var(--thino-focus-ink-3);
+  opacity: 0.7;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-date-line .thino-focus-date-time {
+  font-family: var(--thino-focus-mono);
+}
+/* Note: editor top-radius / top-border removal is handled directly
+   on `.memo-editor-wrapper` above (not via adjacent sibling), since
+   an optional `.memo-show-editor-button` can appear between the date
+   strip and the editor. */
+/* Phone: edge-to-edge and smaller */
+div[data-type='thino_view'].phone-view .focus .thino-focus-date-line {
+  padding: 0 20px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+/* =========================================================
+   Stream — day-mark divider (italic serif, flanked by rules)
+   Mirrors `.stream-head.day` in the design reference.
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 4px 10px;
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--thino-focus-ink-2);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  position: relative;
+  /* Pinned group: accent tint instead of serif date */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark::before,
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--thino-focus-rule);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark .day-mark-text {
+  color: var(--thino-focus-ink-2);
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark:hover .day-mark-text {
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark.PINNED .day-mark-text {
+  color: var(--thino-focus-accent);
+  text-transform: uppercase;
+  font-family: var(--thino-focus-sans, inherit);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark.PINNED::before {
+  display: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark.folded {
+  opacity: 0.6;
+}
+/* =========================================================
+   Memo row — meta dots, mono time, pinned badge refinement
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper {
+  /* Pinned tweak: accent pin marker replacing the default icon */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .time-text::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--thino-focus-rule);
+  margin-left: 10px;
+  vertical-align: middle;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .memo-source,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .source-text,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .timestamp-text {
+  color: var(--thino-focus-ink-3);
+  font-size: 11px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .btns-container {
+  opacity: 0;
+  transition: opacity 0.15s;
+  gap: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .btns-container .btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .btns-container .btn:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper .memo-top-wrapper .btns-container .btn svg {
+  width: 13px;
+  height: 13px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper:hover .memo-top-wrapper .btns-container {
+  opacity: 1;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned .memo-top-wrapper .time-text {
+  color: var(--thino-focus-accent);
+}
+/* =========================================================
+   Topbar refinements — search + action buttons
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container {
+  gap: 8px;
+  /* Subtle divider between utility buttons — mimics `.topbar .divider` */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-view-switcher-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-view-switcher-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .thino-inline-filter-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .thino-inline-filter-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .refresh-icon,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .refresh-icon,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .sort-selector-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .sort-selector-wrapper {
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  height: auto;
+  min-height: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-review-entry-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-review-entry-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-view-switcher-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-view-switcher-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .thino-inline-filter-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .thino-inline-filter-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .refresh-icon svg,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .refresh-icon svg,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .sort-selector-wrapper svg,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .sort-selector-wrapper svg {
+  width: 14px;
+  height: 14px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus .focus .memos-header-container .memos-review-entry-wrapper {
+  border-left: 1px solid var(--thino-focus-rule) !important;
+  padding-left: 14px;
+  margin-left: 4px;
+  border-radius: 0 7px 7px 0;
+}
+/* =========================================================
+   Composer tools row — gap filler, count, shortcut hint
+   Adds a flex gap so the save button ends up right-aligned
+   and a mono word-count similar to `.hero-tools .count`.
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper {
+  /* Push confirm-btn to the far right by consuming remaining space.
+     `common-tools-wrapper` is already flex; insert a spacer via last
+     action-btn ~ confirm-btn sibling pattern. */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn svg {
+  width: 16px;
+  height: 16px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .confirm-btn.mod-cta,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .btn.confirm-btn.mod-cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* =========================================================
+   MemoFilter — active filter reads as a warm chip strip.
+   The real DOM node is `.filter-query-container` (not a
+   `.memo-filter-wrapper`); mirrors `.chip` in Thino Focus.html:
+     display:inline-flex; gap:4px; font-size:12px;
+     padding:2px 8px; border-radius:12px;
+     background:var(--bg-2); color:var(--ink-2); border:1px solid var(--rule-2)
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 760px;
+  width: 100%;
+  margin: 8px auto 0;
+  padding: 4px 4px 6px;
+  background: transparent;
+  border: none;
+  font-family: var(--thino-focus-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--thino-focus-ink-2);
+  /* The "筛选" label — kept as a discreet serif tag, not a loud pill. */
+  /* Right cluster: thinos count + "..." action menu. */
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query {
+  min-width: 0;
+  overflow-x: auto;
+  gap: 6px;
+  flex-wrap: wrap;
+  /* Active-filter chip. Overrides base `.filter-item-container`. */
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .tip-text {
+  padding: 2px 2px;
+  margin-left: 0;
+  margin-right: 2px;
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 12px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink-2);
+  border: 1px solid var(--thino-focus-rule-2);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+  margin-right: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  /* Date-picker chip: tighten the grouped controls inside the pill
+         so the inline picker doesn't balloon vertically. */
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container > .icon-text {
+  letter-spacing: 0;
+  margin-right: 2px;
+  opacity: 0.85;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container > .path-text {
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container > .btn.close-btn {
+  --icon-size: 12px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container > .day-picker-component-group {
+  gap: 4px;
+  font-size: 12px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container > .day-picker-component-group .text-btn.calendar-btn {
+  color: var(--thino-focus-ink-2);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container:hover {
+  background: var(--thino-focus-accent-soft);
+  border-color: var(--thino-focus-accent);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container[data-filter-type='tag'] {
+  color: var(--thino-focus-accent);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .filter-query > .filter-item-container[data-filter-type='tag']:hover {
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .thino-filter-items {
+  gap: 8px;
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-sans);
+  font-size: 12px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .thino-filter-items > .thinos-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .thino-filter-items > .btn.memo-action-menu {
+  --icon-size: 14px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--thino-focus-ink-3);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .filter-query-container > .thino-filter-items > .btn.memo-action-menu:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+/* Phone keeps the full-width footprint but inherits the same chip look. */
+div[data-type='thino_view'].thino-layout-focus.phone-view .focus .filter-query-container {
+  padding: 4px 16px 6px;
+}
+div[data-type='thino_view'].thino-layout-focus.phone-view .focus .filter-query-container > .filter-query > .filter-item-container {
+  background: var(--thino-focus-bg-2);
+  border: 1px solid var(--thino-focus-rule-2);
+  border-radius: 12px;
+  color: var(--thino-focus-ink-2);
+}
+/* =========================================================
+   Empty state / skeletons — keep it quiet
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .memolist-wrapper .status-text-container {
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  padding: 60px 0;
+  text-align: center;
+}
+/* Search bar: narrow, rounded, mono kbd hint */
+div[data-type='thino_view'].thino-layout-focus .focus .search-bar-container .search-bar-inputer {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .search-bar-container .icon-text {
+  color: var(--thino-focus-ink-3);
+}
+/* =========================================================
+   Immersive focus-mode — toggled via `body.thino-focus-immersive`.
+   Hides the left sidebar + memo stream, centering only the editor
+   card. Triggered by the "聚焦" button (user-invoked) or Esc to
+   exit. Works as a pure CSS layer so consumers can toggle the
+   class from anywhere.
+   ========================================================= */
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus {
+  /* Only the date-line carries the combined card down; the editor
+     keeps margin-top:0 so it stays fused underneath. */
+  /* Keep the prompt + subtitle visible even when editor focused in immersive */
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memos-sidebar-wrapper.left-sidebar {
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none;
+  width: 0 !important;
+  min-width: 0 !important;
+  min-width: 0;
+  border-right: none;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memolist-wrapper,
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-filter-wrapper {
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-date-line {
+  margin-top: 14vh;
+  box-shadow: var(--thino-focus-shadow-lg);
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper {
+  margin-top: 0;
+  box-shadow: var(--thino-focus-shadow-lg);
+  border-color: oklch(80% 0.015 60);
+  padding-bottom: 28px;
+  /* Let the bottom hint spill just past the card edge */
+  clip-path: none;
+  overflow: visible;
+  /* Hide the per-cell CM6 placeholder ("你现在在想什么?") — our
+       ::before prompt + subtitle already communicate intent. */
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-editor-inputer {
+  min-height: 120px;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .thino-editor-placeholder::before {
+  display: none !important;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper {
+  position: relative;
+  /* Bottom exit hint sits INSIDE the card */
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper::after {
+  content: 'Esc to Exit';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  text-align: center;
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 11.5px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:focus-within::before,
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper.edit-ing::before {
+  opacity: 1;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:focus-within .common-editor-wrapper::before,
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper.edit-ing .common-editor-wrapper::before {
+  opacity: 1;
+  max-height: 30px;
+  margin: 0 0 8px;
+}
+/* "退出 Esc" pill on the top-right of the date strip in immersive.
+   Click is handled by the outer keyboard shortcut (Esc); the pill is
+   non-interactive and purely a visual affordance. */
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-date-line {
+  position: relative;
+  justify-content: flex-start;
+  /* &::after {
+    content: '退出 Esc';
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    padding: 4px 10px;
+    background: transparent;
+    border: 1px solid var(--thino-focus-rule);
+    border-radius: 999px;
+    font-family: var(--thino-focus-serif);
+    font-size: 12px;
+    color: var(--thino-focus-ink-2);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  } */
+}
+/* Legacy immersive cue fallback (kept for backwards compat, but empty) */
+.thino-focus-immersive-cue {
+  display: none;
+}
+/* =========================================================
+   ── MOBILE ── Screen A · Stream
+   Mobile-specific refinements that mirror Thino Focus Mobile.
+   ========================================================= */
+/* Top bar — brand mark + name + accent dot + right-side icon buttons */
+div[data-type='thino_view'].phone-view .focus .user-banner-container {
+  padding: 14px 20px 10px;
+  gap: 7px;
+}
+div[data-type='thino_view'].phone-view .focus .user-banner-container > .userinfo-header-container {
+  padding: 0;
+  flex: 1;
+}
+div[data-type='thino_view'].phone-view .focus .user-banner-container > .userinfo-header-container > .userinfo-container {
+  gap: 8px;
+}
+div[data-type='thino_view'].phone-view .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  --icon-size: 16px;
+  border-radius: 8px;
+}
+div[data-type='thino_view'].phone-view .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info .username-container > .username-text {
+  font-size: 20px;
+}
+/* Phone header action buttons → 38×38 rounded icon pads */
+div[data-type='thino_view'].phone-view .focus .section-header-container,
+div[data-type='thino_view'].phone-view .focus .memos-header-container {
+  padding: 10px 20px 8px;
+  gap: 4px;
+}
+div[data-type='thino_view'].phone-view .focus .section-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].phone-view .focus .section-header-container .memos-view-switcher-wrapper,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .memos-view-switcher-wrapper,
+div[data-type='thino_view'].phone-view .focus .section-header-container .thino-inline-filter-wrapper,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .thino-inline-filter-wrapper,
+div[data-type='thino_view'].phone-view .focus .section-header-container .refresh-icon,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .refresh-icon,
+div[data-type='thino_view'].phone-view .focus .section-header-container .sort-selector-wrapper,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .sort-selector-wrapper {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  border: none !important;
+  background: transparent !important;
+  display: grid;
+  place-items: center;
+}
+div[data-type='thino_view'].phone-view .focus .section-header-container .memos-review-entry-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .memos-review-entry-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .section-header-container .memos-view-switcher-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .memos-view-switcher-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .section-header-container .thino-inline-filter-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .thino-inline-filter-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .section-header-container .refresh-icon svg,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .refresh-icon svg,
+div[data-type='thino_view'].phone-view .focus .section-header-container .sort-selector-wrapper svg,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .sort-selector-wrapper svg {
+  width: 18px;
+  height: 18px;
+}
+div[data-type='thino_view'].phone-view .focus .section-header-container .memos-review-entry-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .memos-review-entry-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .section-header-container .memos-view-switcher-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .memos-view-switcher-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .section-header-container .thino-inline-filter-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .thino-inline-filter-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .section-header-container .refresh-icon:active,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .refresh-icon:active,
+div[data-type='thino_view'].phone-view .focus .section-header-container .sort-selector-wrapper:active,
+div[data-type='thino_view'].phone-view .focus .memos-header-container .sort-selector-wrapper:active {
+  background: var(--thino-focus-bg-2) !important;
+}
+/* ── Stream heat-strip card ── */
+/* The sidebar heatmap is moved into the main column on phone via
+   CSS reorder — wrap it as a card with the 52-week strip look. */
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper {
+  margin: 4px 20px 10px;
+  padding: 10px 12px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 10px;
+  gap: 0;
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .day-tip-text-container,
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-daily-progress-wrapper {
+  display: none;
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-heat-map {
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(26, 1fr);
+  gap: 2px;
+  width: 100%;
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-heat-map > .stat-container {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 1.5px;
+  margin-bottom: 0;
+  background-color: var(--thino-focus-rule-2);
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L1-bg {
+  background-color: var(--memos-stat-day-L1-bg, var(--thino-focus-l1));
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L2-bg {
+  background-color: var(--memos-stat-day-L2-bg, var(--thino-focus-l2));
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L3-bg {
+  background-color: var(--memos-stat-day-L3-bg, var(--thino-focus-l3));
+}
+div[data-type='thino_view'].phone-view .focus .content-wrapper .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L4-bg {
+  background-color: var(--memos-stat-day-L4-bg, var(--thino-focus-l4));
+}
+/* ── Date line on phone — mono, edge-padded, accent dot ── */
+div[data-type='thino_view'].phone-view .focus .thino-focus-date-line {
+  margin: 4px 0 0;
+  padding: 0 20px;
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-date-line .thino-focus-date-text {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--thino-focus-ink-2);
+}
+/* Phone memo rows — mono meta, 3 px dot divider, edge padding */
+div[data-type='thino_view'].phone-view .focus .memo-wrapper {
+  padding: 14px 0 12px;
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper {
+  gap: 8px;
+  margin-bottom: 5px;
+  font-family: var(--thino-focus-mono);
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper .time-text,
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper .source-text,
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper .timestamp-text {
+  font-size: 11px;
+  font-family: var(--thino-focus-mono);
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper .time-text::after {
+  width: 3px;
+  height: 3px;
+  margin-left: 8px;
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper .btns-container {
+  /* Long-press reveals actions on mobile; keep visible but subtle */
+  opacity: 0.6;
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-content-text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* =========================================================
+   ── PHONE ── Screen B · Fullscreen compose (globalEditorShown)
+   ========================================================= */
+div[data-type='thino_view'].phone-view .focus .memo-editor-wrapper.fullscreen-editor,
+.phone-view .memo-editor-wrapper.fullscreen-editor {
+  background: var(--thino-focus-bg, inherit);
+}
+/* Scoped to Focus theme fullscreen only */
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor {
+  background: var(--thino-focus-bg);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  /* Suppress the italic prompt ::before in fullscreen — we'll inject
+     a bigger serif prompt block below instead. */
+  /* Editor body: padded, big serif setting */
+  /* Tool row morphs into floating rounded card above the keyboard */
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor::before,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor::before {
+  padding: 10px 24px 4px;
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--thino-focus-ink);
+  letter-spacing: -0.01em;
+  margin: 0;
+  display: block;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-editor-wrapper,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-editor-wrapper {
+  padding: 0 24px 20px;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-editor-wrapper .common-editor-inputer,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-editor-wrapper .common-editor-inputer {
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 40vh;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + var(--thino-phone-bottom-inset, 0px));
+  margin-top: 0;
+  padding: 8px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px oklch(20% 0 0 / 0.08);
+  z-index: 60;
+  gap: 2px;
+  /* Accent "保存" pill replaces the dark confirm-btn */
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .action-btn,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .action-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .action-btn svg,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .action-btn svg {
+  width: 18px;
+  height: 18px;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .action-btn:active,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .action-btn:active {
+  background: var(--thino-focus-bg-2);
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn,
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn {
+  margin-left: auto;
+  background: transparent;
+  color: var(--thino-focus-accent);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: none;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn::after,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn::after,
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn::after,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn::after {
+  display: none;
+}
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn:hover,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn:hover,
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn:hover,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn:hover,
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn:active,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btn.confirm-btn:active,
+body:not(.thino-focus-no-scope) .phone-view .focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn:active,
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .confirm-btn:active {
+  background: var(--thino-focus-accent-soft);
+}
+/* Prototype Screen B: the top `.thino-focus-mobile-compose-bar` owns the
+   save/close affordances. Hide the duplicate `保存`/`取消` buttons inside
+   the editor's floating tools bar whenever the mobile compose bar is
+   rendered as a sibling, leaving just the tool icons + word count —
+   which matches `.b-toolbar` in Thino Focus Mobile.html.
+   The view-scoped prefix is load-bearing: the hero-composer rules
+   (`div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper
+   .common-tools-wrapper .action-btn.confirm-btn { display: inline-flex }`)
+   are one type selector heavier than the bare sibling selector, so without
+   it the duplicate 保存 stayed in the floating bar, half-restyled by three
+   competing rule sets and pushed off-screen by `margin-left: auto` (#923). */
+div[data-type='thino_view'] .thino-focus-mobile-compose-bar ~ .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btns-container .action-btn.confirm-btn,
+div[data-type='thino_view'] .thino-focus-mobile-compose-bar ~ .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btns-container .action-btn.cancel-btn,
+div[data-type='thino_view'] .thino-focus-mobile-compose-bar ~ .memo-editor-wrapper.fullscreen-editor .common-tools-wrapper .btns-container .btn.confirm-btn {
+  display: none;
+}
+/* Prototype Screen B: phone-focus fullscreen composer wrapper.
+   Pins to the viewport so the host container cannot scroll; only the
+   editor body scrolls when content exceeds available space. The
+   `.focus.focus-mobile` classes scope downstream rules (`.phone-view
+   .focus .memo-editor-wrapper.fullscreen-editor` etc.) which otherwise
+   would not match because `MainLayout` is unmounted while
+   `globalEditorShown`. */
+.thino-focus-mobile-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--thino-focus-bg);
+  overflow: hidden;
+  z-index: 40;
+}
+.thino-focus-mobile-fullscreen > .thino-focus-mobile-compose-bar {
+  position: static;
+  flex: 0 0 auto;
+}
+.thino-focus-mobile-fullscreen > .thino-focus-date-line {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 24px 2px;
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.thino-focus-mobile-fullscreen > .thino-focus-date-line .thino-focus-date-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--thino-focus-accent);
+  flex-shrink: 0;
+}
+/* Scroll + flex on the inner fullscreen editor. Selector prefixed with
+   `div[data-type='thino_view'].phone-view` to match (and out-cascade)
+   the base phone-focus fullscreen rule above, which sets `padding: 0`
+   and would otherwise wipe our bottom safe-area padding. */
+div[data-type='thino_view'].phone-view .thino-focus-mobile-fullscreen > .memo-editor-wrapper.fullscreen-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Clear the fixed `.common-tools-wrapper` at the bottom so the last
+     editor line is never occluded. Tools bar = ~12px bottom offset + 54px
+     height + 8px breathing room + safe-area. */
+  padding-bottom: calc(84px + var(--thino-phone-bottom-inset, 0px));
+}
+/* Top date line in fullscreen — matches `.b-date` */
+div[data-type='thino_view'].phone-view.thino-layout-focus .memo-editor-wrapper.fullscreen-editor + .thino-focus-date-line,
+div[data-type='thino_view'].phone-view .focus .memo-editor-wrapper.fullscreen-editor ~ .thino-focus-date-line {
+  padding: 8px 24px;
+  margin: 0;
+}
+/* =========================================================
+   ── MOBILE ── Screen C · Menu drawer (sidebar-as-overlay)
+   Each section owns its own 20px horizontal padding (matches
+   `.c-block` in the prototype), so the wrapper keeps 0 horizontal
+   padding and the sticky header can span edge-to-edge.
+   ========================================================= */
+body.mobile-show-sidebar div[data-type='thino_view'].mobile-view .focus .memos-sidebar-wrapper.left-sidebar {
+  background: var(--thino-focus-bg);
+  padding: 0 0 calc(var(--mobile-toolbar-height, 48px) + 40px + var(--safe-area-inset-bottom, 0px));
+  gap: 0;
+  box-shadow: 0 12px 32px oklch(20% 0 0 / 0.12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* Phone-view drawer layout (non body.mobile-show-sidebar fallbacks)
+   — keep the same zero-horizontal-padding contract so sticky header
+   + per-section padding align consistently. Cap at 360px so the drawer
+   still looks like a phone sidebar on iPad-wide viewports (matches
+   `.bg`=375px in `Thino Focus Mobile.html`). */
+div[data-type='thino_view'].phone-view .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+  width: min(100%, 360px);
+  min-width: 0;
+  max-width: 360px;
+  padding: 0 0 calc(var(--mobile-toolbar-height, 48px) + 40px + var(--safe-area-inset-bottom, 0px));
+  gap: 0;
+  border-right: none;
+  background: var(--thino-focus-bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  align-items: stretch;
+  /* Override base `translateX(-340px)` from `siderbar.less` — the
+     phone drawer cap at 360px; translate the full width instead so
+     the sidebar fully leaves the screen when closed. */
+  transform: translateX(-100%);
+}
+/* When the drawer is explicitly revealed, slide back to 0. Covers
+   both the body class and the phone-view ancestor. */
+body.mobile-show-sidebar div[data-type='thino_view'].phone-view .focus#page-wrapper .memos-sidebar-wrapper.left-sidebar {
+  transform: translateX(0);
+  box-shadow: 0 12px 32px oklch(20% 0 0 / 0.18);
+}
+/* Brand row → italic serif "Browse" aesthetic */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .user-banner-container {
+  padding: 4px 0 8px;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .user-banner-container .thino-user-info .username-container > .username-text {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+/* Phone drawer sections — 20px side padding (matches `.c-block` from
+   `Thino Focus Mobile.html`). Overrides the 0/4px paddings that apply
+   to the non-phone sidebar (lines 381/331). */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper.left-sidebar .tags-wrapper,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper.left-sidebar .queries-wrapper,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper.left-sidebar .path-entry-wrapper {
+  padding: 12px 20px 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper.left-sidebar .tags-wrapper::after,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper.left-sidebar .queries-wrapper::after,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper.left-sidebar .path-entry-wrapper::after {
+  display: none;
+}
+/* Phone drawer section headers — 11px uppercase monospace label
+   (`.c-block h5` in the prototype). */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-header,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper > .title-text,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .path-entry-wrapper > .title-text {
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--thino-focus-ink-3);
+  padding: 0;
+  margin: 0 0 10px;
+}
+/* Phone drawer settings row — sits below PathEntry. Visually matches
+   `.path-entry-container` in the same drawer (focus theme) so the
+   list flows seamlessly into a single settings entry. */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings {
+  padding: 4px 20px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--thino-focus-ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s;
+  box-sizing: border-box;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn:hover,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn:focus-visible {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn:active {
+  background: var(--thino-focus-rule);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn > .thino-focus-mobile-settings-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn > .thino-focus-mobile-settings-icon .svg-icon {
+  width: 16px;
+  height: 16px;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-mobile-settings-btn > .thino-focus-mobile-settings-label {
+  line-height: 1.35;
+}
+/* Search-bar treatment inside drawer (if rendered) */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .search-bar-container {
+  margin: 0 0 4px;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .search-bar-container .search-bar-inputer {
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--thino-focus-ink-3);
+  height: auto;
+}
+/* Heatmap inside drawer → "heatbox" card with italic serif number */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper {
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 4px 20px 14px;
+  position: relative;
+  gap: 10px;
+  /* Override base `width: 100%` so `margin: 0 20px` insets cleanly
+     without 40px overflow on narrow phones. `align-items: stretch`
+     from the sidebar then naturally sizes the cross-axis. */
+  width: auto;
+  box-sizing: border-box;
+  /* Title row: big italic serif "N 天" — repurpose the day-tip. */
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper > .day-tip-text-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0;
+  margin: 0 0 10px;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper > .day-tip-text-container .tip-text {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper > .day-tip-text-container .tip-sub,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper > .day-tip-text-container .tip-secondary-text {
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper > .usage-heat-map {
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(26, 1fr);
+  gap: 2px;
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .usage-heat-map-wrapper > .usage-heat-map > .stat-container {
+  aspect-ratio: 1;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  margin-bottom: 0;
+}
+/* Path-entry + queries → card-style filter rows (`c-filter`) */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .path-entry-wrapper > .path-entry-container,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-container,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-item-container {
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 12px;
+  padding: 12px 14px;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .path-entry-wrapper > .path-entry-container svg,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-container svg,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-item-container svg {
+  width: 14px;
+  height: 14px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .path-entry-wrapper > .path-entry-container .query-count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-container .query-count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-item-container .query-count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .path-entry-wrapper > .path-entry-container .count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-container .count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-item-container .count {
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .path-entry-wrapper > .path-entry-container:hover,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-container:hover,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper .query-item-container:hover {
+  border-color: var(--thino-focus-accent-soft);
+}
+/* Tags → chip pills that wrap (`c-tags`) */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  /* Sub-tags expand inline — nested lists keep the chip look */
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-container .tag-item-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--thino-focus-ink-2);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-container .tag-item-container .tag-count {
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-container .tag-item-container.active,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-container .tag-item-container.is-active {
+  background: var(--thino-focus-accent-soft);
+  border-color: oklch(80% 0.05 40);
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-container .subtags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-left: none;
+  padding-left: 0;
+  margin-left: 0;
+  width: 100%;
+}
+/* Section headers inside drawer: uppercase mono label
+   (`.c-block h5` in the prototype — 11px uppercase, ink-3, flex). */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper > .title-text,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-header {
+  font-family: var(--thino-focus-sans, inherit);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--thino-focus-ink-3);
+  font-weight: 500;
+  padding: 0 4px;
+  margin: 0 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* The nested count label (e.g. `68`) in the prototype header. */
+}
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper > .title-text .count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-header .count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .queries-wrapper > .title-text .query-count,
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .tags-wrapper > .tags-header .query-count {
+  font-family: var(--thino-focus-mono);
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.02em;
+}
+/* =========================================================
+   FAB refinements — match the Mobile spec exactly
+   ========================================================= */
+div[data-type='thino_view'].phone-view.thino-layout-focus ~ * .thino-focus-fab,
+.thino-focus-fab {
+  left: 20px;
+  right: 20px;
+  bottom: calc(24px + var(--thino-phone-bottom-inset, 0px));
+  padding: 14px 18px;
+  border-radius: 16px;
+  gap: 10px;
+}
+div[data-type='thino_view'].phone-view.thino-layout-focus ~ * .thino-focus-fab .thino-focus-fab-prompt,
+.thino-focus-fab .thino-focus-fab-prompt {
+  font-family: var(--thino-focus-serif, 'Fraunces', serif);
+  font-style: italic;
+  font-size: 15px;
+}
+div[data-type='thino_view'].phone-view.thino-layout-focus ~ * .thino-focus-fab .thino-focus-fab-send,
+.thino-focus-fab .thino-focus-fab-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+/* =========================================================
+   Round 3 — Desktop Topbar Breadcrumb
+   Fraunces serif title + mono dot separator + em subtitle
+   Replaces the plain `.title-text > .normal-text` when focus
+   theme is active on desktop.
+   ========================================================= */
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-breadcrumb {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--thino-focus-serif);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  /* Matches `.topbar .crumb em` in the prototype: sans, NON-italic,
+     ink-3, weight 400. Explicit `font-style: normal` overrides the
+     browser UA default that would italicize the <em> element. */
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-breadcrumb .thino-focus-breadcrumb-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-breadcrumb .thino-focus-breadcrumb-dot {
+  font-family: var(--thino-focus-mono);
+  font-size: 12px;
+  color: var(--thino-focus-ink-3);
+  opacity: 0.8;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-breadcrumb .thino-focus-breadcrumb-subtitle {
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.01em;
+}
+/* Immersive-mode button sits in the topbar action cluster.
+   Matches the prototype `.t-btn` treatment: sans, NON-italic,
+   13px, ink-2. Explicit `font-style: normal` avoids picking up
+   italic from any ancestor rule that targets the header. */
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-immersive-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--thino-focus-rule);
+  background: transparent;
+  color: var(--thino-focus-ink-2);
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-immersive-btn:hover {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink);
+  border-color: var(--thino-focus-rule);
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-immersive-btn.is-active {
+  background: var(--thino-focus-accent);
+  color: var(--thino-focus-bg);
+  border-color: var(--thino-focus-accent);
+}
+/* Hide immersive button in immersive mode (keep only the cue at bottom) */
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-immersive-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+/* =========================================================
+   Sidebar search slot (desktop focus theme only)
+   -------------------------------------------------------------
+   The top-bar SearchBar was moved into the sidebar so there is
+   only one search entry point. The wrapper `.thino-focus-sidebar-
+   search-slot` hosts the standard `<SearchBar />`; we restyle it
+   to read as a compact pill that matches the prototype's
+   `.side-search` strip (bg-2 fill, 34px tall, muted placeholder,
+   rounded 10px).
+   ========================================================= */
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  /* Portaled to `#page-wrapper` in focus mode. */
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--thino-focus-bg-2);
+  border: 1px solid var(--thino-focus-rule);
+  box-shadow: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  /* Super status pill: keep it subtle + small so it doesn't
+         dwarf the pill. */
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer:focus-within {
+  border-color: var(--thino-focus-accent);
+  background: var(--thino-focus-card);
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .icon-img,
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .btn.icon-img {
+  --icon-size: 14px;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--thino-focus-ink-3);
+  background: transparent;
+  padding: 0;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .icon-img svg,
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .btn.icon-img svg {
+  width: 14px;
+  height: 14px;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  height: auto;
+  color: var(--thino-focus-ink);
+  font-size: 13px;
+  box-shadow: none;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .text-input::placeholder {
+  color: var(--thino-focus-ink-3);
+  font-style: italic;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-clear {
+  flex: 0 0 auto;
+  color: var(--thino-focus-ink-3);
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  font-size: 14px;
+  cursor: pointer;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-clear:hover {
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-filter-toggle {
+  --icon-size: 12px;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: var(--thino-focus-ink-3);
+  border-radius: 5px;
+  padding: 0;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-filter-toggle:hover {
+  color: var(--thino-focus-ink);
+  background: var(--thino-focus-card);
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-filter-toggle.active,
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-filter-toggle.has-filter {
+  color: var(--thino-focus-accent);
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer > .search-bar-filter-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer .search-bar-super-badge,
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-inputer .search-bar-spinner {
+  flex: 0 0 auto;
+  transform: scale(0.85);
+  transform-origin: center;
+}
+div[data-type='thino_view']:not(.phone-view) .focus .thino-focus-sidebar-search-slot .search-bar-container .search-bar-filters-panel {
+  display: none;
+}
+/* Portaled focus search filter panel. The DOM parent is `#page-wrapper`
+   so it is not clipped by the sidebar rail. */
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel {
+  position: absolute;
+  top: auto;
+  z-index: 12;
+  width: 280px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  box-shadow: var(--thino-focus-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel .search-bar-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel .search-bar-filter-section .filter-section-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--thino-focus-ink-3);
+  font-weight: 500;
+}
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel .search-bar-filter-section .filter-section-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel .search-bar-filter-section .filter-section-options .filter-option-chip {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel .search-bar-filter-section .filter-section-options .filter-option-chip:hover {
+  background: var(--thino-focus-card);
+  border-color: var(--thino-focus-rule);
+}
+div[data-type='thino_view']:not(.phone-view) .focus#page-wrapper > .search-bar-filters-panel .search-bar-filter-section .filter-section-options .filter-option-chip.active {
+  background: var(--thino-focus-accent-soft);
+  color: var(--thino-focus-ink);
+  border-color: transparent;
+}
+/* =========================================================
+   Round 3 — Tag list "show more" control (focus only)
+   Mirrors the reference `<div class="tag">展开剩余 60 个…</div>`
+   — plain sans-serif row that looks like a muted tag entry
+   rather than an italic editorial flourish.
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus .focus .tags-container .tag-list-show-more {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  margin: 4px 0 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-container .tag-list-show-more:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .tags-container .tag-list-show-more:focus-visible {
+  color: var(--thino-focus-ink-2);
+  background: var(--thino-focus-bg-2);
+  text-decoration: none;
+}
+/* =========================================================
+   Round 3 — Mobile drawer Heatbox header
+   Big italic serif number + mono subtitle — goes above the
+   existing usage-heat-map-wrapper when focus + mobile.
+   Matches `.c-heatbox` from `Thino Focus Mobile.html`:
+   single card with `.top` row (number + label) over grid.
+   ========================================================= */
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 16px 10px;
+  margin: 0 20px;
+  border-radius: 14px 14px 0 0;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-bottom: none;
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header .thino-focus-heatbox-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--thino-focus-serif);
+  line-height: 1;
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header .thino-focus-heatbox-value em {
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--thino-focus-ink);
+  letter-spacing: -0.01em;
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header .thino-focus-heatbox-value .thino-focus-heatbox-unit {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header .thino-focus-heatbox-subtitle {
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.04em;
+}
+/* Pair the heatmap wrapper below the header for seamless card */
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header + .usage-heat-map-wrapper {
+  margin: 0 20px;
+  padding: 4px 16px 14px;
+  border-radius: 0 0 14px 14px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-top: none;
+  /* See sibling rule above — kill base `width: 100%` so the 20px side
+     margins don't overflow the sidebar. */
+  width: auto;
+  box-sizing: border-box;
+  /* Grid fills the card; cells stay ≤ ~26px thanks to the 360px
+     drawer cap on the sidebar. */
+  /* Title row already rendered by the heatbox-header above; hide
+     the redundant day-tip text inside the wrapper. */
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header + .usage-heat-map-wrapper > .usage-heat-map {
+  width: 100%;
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header + .usage-heat-map-wrapper > .usage-heat-map > .stat-container {
+  max-width: 32px;
+  max-height: 32px;
+}
+div[data-type='thino_view'].phone-view .focus .thino-focus-heatbox-header + .usage-heat-map-wrapper > .day-tip-text-container {
+  display: none;
+}
+/* Hide the sibling daily-progress beneath the heatmap in the phone
+   drawer — already summarised in the heatbox header row. Keeps the
+   heatbox compact like `.c-heatbox` in the prototype. */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-heatbox-header ~ .usage-daily-progress-wrapper {
+  display: none;
+}
+/* Bottom margin for the heatbox card so subsequent blocks breathe */
+div[data-type='thino_view'].phone-view .focus .memos-sidebar-wrapper .thino-focus-heatbox-header {
+  margin-top: 4px;
+}
+/* =========================================================
+   Round 3 — Subtag visual hierarchy inside chip layout
+   Desktop: indent with 1px rule; Mobile (chip-wrap): adds a
+   subtle left accent, no indent.
+   ========================================================= */
+div[data-type='thino_view']:not(.phone-view) .focus .tags-container .subtags-container {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 1px solid var(--thino-focus-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+div[data-type='thino_view'].phone-view .focus .tags-container .subtags-container {
+  margin-left: 0;
+  padding: 4px 0 4px 4px;
+  border-left: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+div[data-type='thino_view'].phone-view .focus .tags-container .subtags-container .tag-item-container {
+  font-size: 12px;
+  opacity: 0.9;
+}
+/* =========================================================
+   Round 3b — Prototype parity polish
+   Targets: brand compaction, save label, hero prompt subtitle,
+   tag chevron suppression, PINNED label, Top-button hide,
+   sidebar heatmap caption.
+   ========================================================= */
+/* --- Brand: compact `t thino ·` strip --------------------- */
+/* Shrink the avatar, hide subtitle/quote, hide the 3-dot menu */
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container {
+  padding: 0 4px 2px;
+  /* Hide the "more" 3-dot ellipsis beside the brand in focus */
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-icon {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  --icon-size: 13px;
+  border-radius: 6px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info > .username-container > .username-text {
+  font-size: 15px;
+  letter-spacing: -0.005em;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .userinfo-container .thino-user-info .thino-user-quote {
+  display: none;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container .userinfo-more-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container > .more-action-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .user-banner-container > .userinfo-header-container .menu-trigger {
+  display: none !important;
+}
+/* --- Hero prompt subtitle: muted instruction line --------- */
+/* Placed as a ::before on the inner editor wrapper so it sits
+   between the italic prompt (which is ::before of .memo-editor-wrapper)
+   and the actual editable input. */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:focus-within .common-editor-wrapper::before,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper.edit-ing .common-editor-wrapper::before {
+  opacity: 0;
+  pointer-events: none;
+  max-height: 0;
+  margin: 0;
+}
+/* --- Confirm/save button: force "保存 →" in focus theme --- */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn.mod-cta {
+  letter-spacing: 0;
+  gap: 6px;
+  padding: 5px 18px;
+  font-size: 0;
+  border-radius: var(--radius-m);
+  min-width: 88px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn.mod-cta::before {
+  content: '保存';
+  font-family: var(--thino-focus-serif);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn.mod-cta::after {
+  content: '→';
+  font-family: var(--thino-focus-mono);
+  font-size: 14px;
+  opacity: 0.92;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-wrapper .action-btn.confirm-btn.mod-cta .icon-text {
+  display: none;
+}
+/* --- Hide the generic Obsidian "Top" FAB/jump inside focus - */
+div[data-type='thino_view'].thino-layout-focus .focus .scroll-to-top,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-goto-top-btn,
+div[data-type='thino_view'].thino-layout-focus .focus button[aria-label='Top'] {
+  display: none !important;
+}
+/* --- Hide legacy bubble/sticker widgets in focus ---------- */
+div[data-type='thino_view'].thino-layout-focus .focus .thino-floating-sticker,
+div[data-type='thino_view'].thino-layout-focus .focus .thino-bubble-widget,
+div[data-type='thino_view'].thino-layout-focus .focus .recommend-bubble {
+  display: none !important;
+}
+/* --- Tag items: hide sub-tag expand chevron in focus ------ */
+div[data-type='thino_view'].thino-layout-focus .focus .tag-item-container .tag-expand-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .tag-item-container .subtag-toggle,
+div[data-type='thino_view'].thino-layout-focus .focus .tag-item-container > .icon-container:last-child:not(:first-child) {
+  display: none !important;
+}
+/* --- PINNED label: italic serif "置顶" with subtle pin ---- */
+div[data-type='thino_view'].thino-layout-focus .focus .pinned-section-head,
+div[data-type='thino_view'].thino-layout-focus .focus .pinned-memo-header,
+div[data-type='thino_view'].thino-layout-focus .focus .day-mark.day-mark-pinned {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+/* --- Sidebar heatmap caption: "活跃" header + refined grid ---
+   Auto-push the heatmap wrapper to the bottom of the sidebar. The
+   caption matches the prototype's `.side-h` rule (uppercase sans,
+   11px, 0.08em tracking, ink-3) — NOT italic serif.
+   NOTE: base `.usage-heat-map-wrapper` is `flex-direction: row` from
+   `usage-heat-map.less:4` — override to column so our `::before`
+   caption renders horizontally on its own line above the grid. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: auto;
+  margin-top: auto;
+  padding: 0 6px 4px;
+  gap: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper::before {
+  content: '活跃';
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--thino-focus-ink-3);
+  margin: 0 4px 2px;
+  text-align: left;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .day-tip-text-container {
+  display: none;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map {
+  width: 100%;
+  height: auto;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container {
+  border-radius: 2px;
+  aspect-ratio: 1;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0;
+  /* Re-declare color levels inside this scope so specificity
+         wins over the empty/default background set at line 399. */
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L1-bg {
+  background-color: var(--memos-stat-day-L1-bg, var(--thino-focus-l1));
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L2-bg {
+  background-color: var(--memos-stat-day-L2-bg, var(--thino-focus-l2));
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L3-bg {
+  background-color: var(--memos-stat-day-L3-bg, var(--thino-focus-l3));
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.stat-day-L4-bg {
+  background-color: var(--memos-stat-day-L4-bg, var(--thino-focus-l4));
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper > .usage-heat-map > .stat-container.today {
+  outline: 1px solid var(--thino-focus-accent);
+  outline-offset: 1px;
+}
+/* Hide DailyProgress in focus desktop — our footer replaces it */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .usage-daily-progress-wrapper {
+  display: none !important;
+}
+/* =========================================================
+   Focus sidebar footer — stats row + settings/more buttons
+   Matches the prototype `.heat-meta` (tabular-nums, 11px,
+   ink-3, space-between) and `.side-more` (12px, ink-3, flat
+   row, padding 4px 8px, rounded 6px). No top divider.
+   ========================================================= */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer {
+  flex-shrink: 0;
+  padding: 0 6px 6px;
+  margin-top: 4px;
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-stats {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-family: var(--thino-focus-sans);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-stats .thino-focus-sidebar-stat-value {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--thino-focus-ink-3);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  letter-spacing: inherit;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-stats .thino-focus-sidebar-stat-value-right {
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-stats .thino-focus-sidebar-stat-unit {
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  margin-left: 2px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+/* Defensive reset — neutralize Obsidian's default button chrome
+   (bg/shadow/border/padding/font) so the flat text row renders clean. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  outline: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin: 0;
+  border-radius: 6px;
+  height: auto;
+  min-height: 0;
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn:hover,
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn:focus-visible {
+  background: var(--thino-focus-bg-2) !important;
+  color: var(--thino-focus-ink-2);
+  box-shadow: none !important;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn:active {
+  background: var(--thino-focus-bg-2) !important;
+  box-shadow: none !important;
+  transform: none;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn .thino-focus-sidebar-footer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn .thino-focus-sidebar-footer-icon svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer-btn .thino-focus-sidebar-footer-label {
+  font-family: var(--thino-focus-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+}
+/* --- Hide busy toolbar icons in hero that aren't in ref ---
+   Reference hero-tools keeps: tag (#), attach, image, list,
+   code, more (...). Obsidian plugin surfaces extra buttons for
+   fullscreen/share/resources. Hide the noisy ones in focus. */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-container > .memo-fullscreen-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-container > .memo-preview-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-container > .memo-share-btn,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper .common-tools-container > .memo-grid-btn {
+  display: none !important;
+}
+/* --- Re-style the "展开剩余 N 个" row to match ref style ---
+   Reference renders it as a plain muted text row that hugs the
+   tag list (no border box, no chrome). We must also defeat
+   Obsidian's default button styling (background + border +
+   box-shadow) that otherwise bleeds through. */
+div[data-type='thino_view'].thino-layout-focus .focus .tags-container .tag-list-show-more {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--thino-focus-ink-3);
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 6px;
+  box-shadow: none !important;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .tags-container .tag-list-show-more:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .tags-container .tag-list-show-more:focus-visible {
+  color: var(--thino-focus-ink-2);
+  background: var(--thino-focus-bg-2) !important;
+  outline: none;
+  box-shadow: none !important;
+}
+/* --- Path entry (`随机回顾`, `更多` row) compaction ------- */
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper > .path-entry-container {
+  font-size: 13px;
+  padding: 4px 6px;
+  gap: 10px;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper > .path-entry-container > .icon-container,
+div[data-type='thino_view'].thino-layout-focus .focus .path-entry-wrapper > .path-entry-container > svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+/* --- Remove pinned-memo yellow tint; use subtle rule only -- */
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinning,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned {
+  background: transparent;
+  padding-left: 4px;
+  margin-left: 0;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned::before,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinning::before,
+div[data-type='thino_view'].thino-layout-focus .focus .memo-wrapper.pinned::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 14px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--thino-focus-accent);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+/* =========================================================
+   Design-alignment pass (matches Thino Focus.html prototype)
+   — 2.8 focus theme — keeps overrides colocated for audit.
+   ========================================================= */
+/* Tag rows — collapse the legacy 40px min-height, kill the 2px
+   default margin, and stop the row from pushing the container past
+   its width (the earlier horizontal scroll came from inherited
+   `margin-left: var(--size-2-1)` + `width: 100%`). */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container {
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-top: 0;
+  padding: 5px 8px;
+  line-height: 1.35;
+  gap: 8px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container > .tag-text-container {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  gap: 8px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container > .tag-text-container > .tag-btn {
+  flex-shrink: 0;
+  margin-right: 0;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container > .tag-text-container > .tag-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container > .btns-container {
+  flex-shrink: 0;
+  gap: 4px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container > .btns-container > .tag-count {
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .tag-item-container > .btns-container > .action-btn {
+  margin-right: 0;
+  margin-left: 2px;
+  width: 18px;
+  height: 18px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .tags-wrapper > .tags-container .subtags-container {
+  width: calc(100% - 16px);
+  margin-left: 16px;
+  min-width: 0;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+}
+/* Query/filter rows in focus desktop — apply the same compaction so
+   the "检索式" list rails match tag rows instead of inheriting the
+   40px chunk height from the default theme. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .queries-wrapper > .queries-container > .query-item-container {
+  min-height: 0;
+  margin-top: 0;
+  width: 100%;
+  max-width: 100%;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .queries-wrapper > .queries-container > .query-item-container > .query-text-container {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Breadcrumb subtitle is a <button>: "Thino · 今天" → click navigates to
+   the daily review. Obsidian applies heavy default button chrome (bg,
+   border, box-shadow, min-height, font-weight), so reset aggressively
+   with high specificity + !important on structural props.
+   Matches the `.topbar .crumb em` reference: sans, font-style normal,
+   weight 400, 13px, ink-3 — it should read as inline text, not a pill. */
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-breadcrumb button.thino-focus-breadcrumb-subtitle {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
+  padding: 2px 6px !important;
+  margin: 0 !important;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  border-radius: 6px;
+  color: var(--thino-focus-ink-3);
+  font-family: var(--thino-focus-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-breadcrumb button.thino-focus-breadcrumb-subtitle > em {
+  font-style: normal;
+  font-weight: 400;
+  font-family: inherit;
+  color: inherit;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-breadcrumb button.thino-focus-breadcrumb-subtitle:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-breadcrumb button.thino-focus-breadcrumb-subtitle:focus-visible {
+  background: var(--thino-focus-bg-2) !important;
+  color: var(--thino-focus-ink);
+}
+div[data-type='thino_view'].thino-layout-focus .focus .thino-focus-breadcrumb button.thino-focus-breadcrumb-subtitle:focus-visible {
+  box-shadow: 0 0 0 1px var(--thino-focus-rule-2) !important;
+}
+/* Hide top-bar duplicates in focus desktop:
+   - `.memos-review-entry-wrapper` — "今天" lives in the breadcrumb now
+   - `.search-bar-container` — sidebar already hosts a search field
+   Both are still reachable from the sidebar footer "..." menu.   */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-header-container .memos-review-entry-wrapper,
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-header-container .search-bar-container {
+  display: none !important;
+}
+/* Heat-meta sits flush under the heatmap (no gap) and splits stats
+   L/R like the reference `.heat-meta` block.
+   `.memos-sidebar-wrapper` is `align-items: flex-start`, which
+   collapses children to content-width — hence `align-self: stretch`
+   + explicit `width: 100%` so space-between actually separates the
+   two spans across the full sidebar rail. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-heat-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 6px;
+  margin: 2px 0 0;
+  font-family: var(--thino-focus-sans);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  gap: 12px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-heat-meta > .thino-focus-heat-meta-item {
+  flex: 0 0 auto;
+  color: var(--thino-focus-ink-3);
+}
+/* Squeeze the heatmap wrapper → stats → footer triangle so the three
+   blocks read as one unit at the sidebar foot. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper.left-sidebar .usage-heat-map-wrapper {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .thino-focus-sidebar-footer {
+  margin-top: 8px;
+}
+/* =========================================================
+   Focus-theme route polish
+   ========================================================= */
+/* `.path-entry-wrapper` is relocated into the footer "..." menu on
+   desktop focus. Hide the sidebar list entirely so the rail stays
+   quiet — users reach these routes from the "..." entry. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .memos-sidebar-wrapper .path-entry-wrapper {
+  display: none !important;
+}
+/* `daily-thino-view.less:637` hides `.heatmap-default` whenever the
+   daily-thinos-view is mounted. In the focus layout the sidebar rail
+   is persistent, so the heatmap should keep rendering on `/daily` and
+   any other route. Scope the override to focus only. */
+div[data-type='thino_view'].thino-layout-focus.thino-route-daily .heatmap-default {
+  display: grid !important;
+}
+/* Hide the daily/archive/recycle page's inline `<SearchBar />`. The
+   earlier rule only covered `.memos-header-container`; the daily page
+   renders its own `.section-header-container > .header-right-section
+   > .search-bar-container` which leaked through. Sidebar still hosts
+   the canonical search entry. */
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .focus .section-header-container .search-bar-container {
+  display: none !important;
+}
+/* Style the "🏠 返回首页" go-home button on focus theme. Base rule in
+   `daily-thino-view.less:28` gives it an accent-fill pill that clashes
+   with the focus palette — replace with a soft hairline chip matching
+   the `.t-btn` / breadcrumb aesthetic. */
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .title-text > .go-home-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  border: 1px solid var(--thino-focus-rule-2) !important;
+  box-shadow: none !important;
+  outline: none;
+  padding: 3px 10px !important;
+  margin-left: 0;
+  border-radius: 999px;
+  color: var(--thino-focus-ink-2) !important;
+  font-family: var(--thino-focus-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .title-text > .go-home-btn:hover,
+div[data-type='thino_view'].thino-layout-focus .focus .section-header-container .title-text > .go-home-btn:focus-visible {
+  background: var(--thino-focus-bg-2) !important;
+  border-color: var(--thino-focus-rule) !important;
+  color: var(--thino-focus-ink) !important;
+}
+/* =========================================================
+   Phone-focus (Screen A) — brand top bar
+   Mirrors `.m-top` from `Thino Focus Mobile.html`:
+   [menu]  thino ·  [search]
+   menu on the LEFT, brand centered, search on the RIGHT.
+   ========================================================= */
+.thino-focus-mobile-topbar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px 10px;
+  background: var(--thino-focus-bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  box-sizing: border-box;
+}
+.thino-focus-mobile-topbar-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  /* absolute-center the brand so left/right buttons don't shift it */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.thino-focus-mobile-topbar-name {
+  font-family: var(--thino-focus-serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--thino-focus-ink);
+  line-height: 1;
+}
+.thino-focus-mobile-topbar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--thino-focus-accent);
+  flex-shrink: 0;
+  align-self: center;
+}
+.thino-focus-mobile-topbar-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: grid;
+  place-items: center;
+  color: var(--thino-focus-ink-2);
+  cursor: pointer;
+  padding: 0 !important;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.thino-focus-mobile-topbar-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+.thino-focus-mobile-topbar-btn:active {
+  background: var(--thino-focus-bg-2) !important;
+  color: var(--thino-focus-ink);
+}
+.thino-focus-mobile-topbar-btn:hover {
+  color: var(--thino-focus-ink);
+}
+/* =========================================================
+   Phone-focus (Screen C) — drawer header
+   Mirrors `.c-top` from `Thino Focus Mobile.html`:
+   [t] thino                                           [x]
+   ========================================================= */
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 10px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--thino-focus-bg);
+  width: 100%;
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--thino-focus-ink);
+  color: var(--thino-focus-bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-name {
+  font-family: var(--thino-focus-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--thino-focus-ink);
+  line-height: 1;
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--thino-focus-bg-2) !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: grid;
+  place-items: center;
+  color: var(--thino-focus-ink-2);
+  cursor: pointer;
+  padding: 0 !important;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-btn:hover {
+  color: var(--thino-focus-ink);
+}
+.memos-sidebar-wrapper .thino-focus-mobile-menu-header .thino-focus-mobile-menu-btn:active {
+  background: var(--thino-focus-rule-2) !important;
+  color: var(--thino-focus-ink);
+}
+/* Drawer search slot (mobile variant) — card-styled search entry
+   below the menu header, matching `.c-search` from the prototype. */
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile {
+  padding: 4px 20px 14px;
+  flex-shrink: 0;
+}
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-container,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-container {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 12px;
+  height: auto;
+  color: var(--thino-focus-ink-3);
+  font-size: 14px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer input,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer input {
+  background: transparent;
+  border: none;
+  color: var(--thino-focus-ink);
+  font-size: 14px;
+  flex: 1;
+}
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer input::placeholder,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer input::placeholder {
+  color: var(--thino-focus-ink-3);
+}
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer svg,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  color: var(--thino-focus-ink-3);
+  flex-shrink: 0;
+}
+div[data-type='thino_view'].phone-view .focus ~ .memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer:focus-within,
+.memos-sidebar-wrapper .thino-focus-sidebar-search-slot.mobile .search-bar-inputer:focus-within {
+  border-color: var(--thino-focus-accent-soft);
+  background: var(--thino-focus-bg);
+}
+/* Phone-focus stream: pull compose chrome offscreen so only brand +
+   stream + FAB remain. `MemosHeader` already returns null — belt and
+   braces for any residual `.section-header-container` siblings. */
+div[data-type='thino_view'].phone-view .focus > .section-header-container:not(.memos-header-container) {
+  /* leave header for daily-thino etc. alone */
+}
+/* Focus-mobile: hide the memo-filter wrapper when empty to keep the
+   stream uncluttered per prototype. When filters exist they collapse
+   into a tight chip row. */
+div[data-type='thino_view'].phone-view .focus .memo-filter-wrapper:empty,
+div[data-type='thino_view'].phone-view .focus .filter-query-container:empty {
+  display: none;
+}
+/* Screen B polish — fullscreen composer typography */
+body.is-mobile div[data-type='thino_view'].thino-layout-focus .memo-editor-wrapper.fullscreen-editor::before {
+  font-family: var(--thino-focus-serif);
+  font-style: italic;
+  font-size: 26px;
+  color: var(--thino-focus-ink-3);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+/* ---------- Phone-focus memo row compaction ----------
+   Keep the existing memo markup but compress the timestamp and
+   action cluster so rows match the prototype's "10:33 · 4h" look
+   (without changing the underlying data format). */
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-top-wrapper {
+  margin-bottom: 4px;
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-time-text,
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .time-text {
+  font-family: var(--thino-focus-mono);
+  font-size: 11px;
+  color: var(--thino-focus-ink-3);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .memo-content-text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--thino-focus-ink);
+}
+/* Inline #tag chips on phone-focus — rounded pill like prototype */
+div[data-type='thino_view'].phone-view .focus .memo-wrapper .tag-span {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink-2);
+  font-size: 12px;
+  line-height: 1.4;
+  border: 1px solid var(--thino-focus-rule-2);
+  margin-right: 4px;
+}
+/* Phone-focus: kill top padding of memolist now that brand bar owns
+   the top band (avoid double spacing). */
+div[data-type='thino_view'].phone-view .focus .memolist-wrapper {
+  padding-top: 0;
+}
+/* Phone-focus: neutralize residual `.thino-focus-fab` styles when the
+   wrapper above it isn't our view (e.g. stray nodes). No-op guard so
+   the pill never inherits list padding. */
+div[data-type='thino_view'].phone-view .focus + .thino-focus-fab,
+div[data-type='thino_view'].phone-view .focus .thino-focus-fab {
+  margin: 0;
+}
+/* =========================================================
+   Phone-focus — inline expanding search in the top bar
+   Tapping the trailing search icon swaps the brand + icon for an
+   input field that fills the row; blurring with an empty value
+   collapses back to the icon. No portal, no backdrop.
+   ========================================================= */
+.thino-focus-mobile-topbar-search {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 6px 0 12px;
+  background: var(--thino-focus-card);
+  border: 1px solid var(--thino-focus-rule);
+  border-radius: 10px;
+}
+.thino-focus-mobile-topbar-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--thino-focus-ink);
+  font-family: var(--thino-focus-sans);
+  font-size: 14px;
+  padding: 0;
+  box-shadow: none;
+  /* Obsidian's global input styling (`input:focus { box-shadow: 0 0 0 3px
+     var(--background-modifier-border-focus) }`) would draw a blue ring
+     around the inline pill. Strip it for both `:focus` and
+     `:focus-visible`, `!important` to beat the global rule's weight. */
+}
+.thino-focus-mobile-topbar-search-input::placeholder {
+  color: var(--thino-focus-ink-3);
+}
+.thino-focus-mobile-topbar-search-input:focus,
+.thino-focus-mobile-topbar-search-input:focus-visible,
+.thino-focus-mobile-topbar-search-input:focus-within {
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+}
+.thino-focus-mobile-topbar-search-clear {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--thino-focus-ink-3);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.thino-focus-mobile-topbar-search-clear:hover,
+.thino-focus-mobile-topbar-search-clear:active {
+  background: var(--thino-focus-bg-2);
+  color: var(--thino-focus-ink-2);
+}
+/* When expanded, hide the brand block (already omitted from render)
+   and keep layout tight so the input owns the row. */
+.thino-focus-mobile-topbar.is-search-expanded {
+  gap: 8px;
+}
+.focus .day-mark {
+  margin-top: -1px;
+}
+div[data-type='thino_view'].thino-layout-focus:not(.phone-view) .is-shrunk .memo-editor-wrapper {
+  padding-top: var(--size-4-4) !important;
+  margin-top: var(--size-4-4) !important;
+}
+body.thino-focus-immersive div[data-type='thino_view'].thino-layout-focus .focus .memo-editor-wrapper:before {
+  opacity: 0.3 !important;
+}
