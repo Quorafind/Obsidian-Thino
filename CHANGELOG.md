@@ -4,11 +4,16 @@
 >
 > ## New
 >
-> - Thino 4.0 Desktop Workbench Layout: introduced a clean two-column workbench layout inspired by Thino Desktop, featuring a collapsible left navigation rail (All Thino / TODO / Archive, collapsible More menu, Filters, independent scrolling Tags, and an expandable daylight/dusk oil-painting stats card with an inline heatmap toggle), a minimalist top bar with segmented view switching, a floating card composer, and a centered reading timeline. Automatically adapts 100% to Obsidian's active light/dark and community themes; existing vaults upgrade automatically on first load and can switch back to **Modern**, **Classic**, or **Focus** anytime from the sidebar footer or **Settings → Interface → Theme for Thino**.
-> - Architecture & Startup Performance: eliminated 100% of CSS `:has()` selectors across the entire plugin stylesheet (668 → 0) and removed excessive GPU compositing layers; unified the background Web Worker with cached dataset projections and zero-copy `Int32Array` index transfers; eliminated Ctrl+R and tab-switch UI stalls via single-flight fetching, `vault.cachedRead` concurrency slicing, and O(1) hash sampling.
-> - Unified CM6 Pure WYSIWYG Cards & Inline Editing: cards in Obsidian editor mode now render directly with a read-only CodeMirror 6 Live Preview instance and hot-swap via `Compartment` into editable mode on double-click (zero layout jump, cursor lands at click point, Callouts stay styled while editing and support single-click editing, click outside auto-saves); a shared viewport window + pre-warmed LRU pool unmounts off-screen editors while keeping actively edited cards pinned. Pure WYSIWYG Live Preview is now unified on by default while preserving 100% of Obsidian and third-party editor plugins.
+> - Thino 4.0 workbench layout: introduced a clean two-column workbench layout inspired by Thino Desktop, featuring a collapsible left navigation rail (All Thino / TODO / Archive, collapsible More menu, Filters, independent scrolling Tags, and an expandable daylight/dusk oil-painting stats card with an inline heatmap toggle), a minimalist top bar with segmented view switching, a floating card composer, and a centered reading timeline. Automatically adapts 100% to Obsidian's active light/dark and community themes; existing vaults upgrade automatically on first load and can switch back to **Modern**, **Classic**, or **Focus** anytime from the sidebar footer or **Settings → Interface → Theme for Thino**.
+> - Startup performance: eliminated 100% of CSS `:has()` selectors across the entire plugin stylesheet (668 → 0) and removed excessive GPU compositing layers; unified the background Web Worker with cached dataset projections and zero-copy `Int32Array` index transfers; eliminated Ctrl+R and tab-switch UI stalls via single-flight fetching, `vault.cachedRead` concurrency slicing, and O(1) hash sampling.
+> - WYSIWYG card editing: cards in Obsidian editor mode now render directly with a read-only CodeMirror 6 Live Preview instance and hot-swap via `Compartment` into editable mode on double-click (zero layout jump, cursor lands at click point, Callouts stay styled while editing and support single-click editing, click outside auto-saves); a shared viewport window + pre-warmed LRU pool unmounts off-screen editors while keeping actively edited cards pinned. Pure WYSIWYG Live Preview is now unified on by default while preserving 100% of Obsidian and third-party editor plugins.
 > - Share image rewrite: replaced the Shadow DOM + `MarkdownRenderer` capture flow with Obsidian's native read-only Live Preview editor for instant 0ms real-time preview, paired with a faster on-demand high-DPI PNG exporter and a quick `1× / 2× / 3×` export scale selector.
-> - Settings overview & full visual refresh: redesigned the Settings overview page with offline daylight/dusk oil-painting hero art, live Pro & sync badges, and 8 quick-jump cards; rebuilt the Statistics dashboard (KPI Bento grid, smooth area trend charts, clickable Top 10 tag ranking); upgraded FSRS Daily Review & Random Review; redesigned the Modern sidebar status panel and desktop sticky-rail Changelog timeline.
+> - Visual refresh: redesigned the Settings overview page with offline daylight/dusk oil-painting hero art, live Pro & sync badges, and 8 quick-jump cards; rebuilt the Statistics dashboard (KPI Bento grid, smooth area trend charts, clickable Top 10 tag ranking); upgraded FSRS Daily Review & Random Review; redesigned the Modern sidebar status panel and desktop sticky-rail Changelog timeline.
+>
+> ## Changes
+>
+> - Focus layout: its styles now ship as a separate CSS snippet instead of inside the plugin. To keep using Focus, download `thino-focus.css` from the `themes` folder of the [Thino repository](https://github.com/Quorafind/Obsidian-Thino/tree/main/themes) and turn it on under **Settings → Appearance → CSS snippets**. Thino shows a notice with the link when Focus is selected without it.
+> - Editor: removed the clipboard **Paste** button and its "Show clipboard paste button on focus" setting.
 
 > [!tips]+ 中文
 >
@@ -19,6 +24,11 @@
 > - 统一 CM6 纯净所见即所得卡片与原地直接编辑：Obsidian 编辑器模式下卡片直接基于只读 CodeMirror 6 Live Preview 渲染，双击通过 `Compartment` 原地零闪烁热切换为编辑态（光标直落点击处、Callout 保持原生卡片样式且编辑态单击即编、点击外部自动保存），配合共享视口窗口与预热 LRU 实例池，超出视界自动卸载释放内存；全站默认统一开启纯净所见即所得，同时完整保留所有 Obsidian 及第三方编辑器插件。
 > - 分享卡片引擎重写：彻底移除 Shadow DOM 与 `MarkdownRenderer` 后台截图，改用 Obsidian 原生只读 Live Preview 实现 0ms 实时所见即所得预览，并全新重写按需高速高清 PNG 导出引擎，导出栏新增 `1× / 2× / 3×` 清晰度快选。
 > - 全站美学焕新：重构设置总览页（离线昼/夜双版油画头图、实时 Pro/同步状态与 8 项快捷入口）、统计页（KPI Bento 网格、平滑面积趋势图与热门标签 Top 10 排行）、FSRS 每日回顾与随机回顾、Modern 侧栏状态卡与桌面端左侧吸顶版本号更新日志时间轴。
+>
+> ## 调整
+>
+> - Focus 布局：样式改为独立的 CSS 代码片段，不再内置于插件。继续使用 Focus 请从 [Thino 仓库](https://github.com/Quorafind/Obsidian-Thino/tree/main/themes)的 `themes` 目录下载 `thino-focus.css`，并在「设置 → 外观 → CSS 代码片段」中启用；未启用片段时选择 Focus，Thino 会弹出带链接的提示。
+> - 编辑器：移除剪贴板「粘贴」按钮及「聚焦时显示剪贴板粘贴按钮」设置。
 
 # 3.3.2
 
