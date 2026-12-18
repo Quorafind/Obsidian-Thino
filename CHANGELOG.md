@@ -1,3 +1,41 @@
+# 4.1.0
+
+> [!note]- English
+>
+> ## Changes
+>
+> - Phone sidebar: Thino's sidebar now opens in Obsidian's own left drawer, with the sidebar button, a swipe or the command. A switch at the bottom moves between the Thino and the Obsidian side, so files and bookmarks stay one tap away, and All Thino in the sidebar takes you back to the list.
+> - Phone header: the search box uses all the free width, and pages show their name there. In the 4.0 layout the search box is no longer repeated in the sidebar.
+> - Loading: reading all notes at startup takes less time, about 10% less on desktop and 30% less in phone mode in our test with 10,000 notes.
+>
+> ## Fixes
+>
+> - Phone header: it no longer moves down while you scroll, open the sidebar or change pages.
+> - Editing: with some hand-written entry formats, an edit could change the thino next to the one you edited. Thino now finds the exact entry.
+> - Saving: text typed while the previous save is still running is no longer lost.
+> - Flow view: when notes changed while you typed in a row, the text could end up in another thino. The row now keeps the focus and your text, and new rows appear in the list right after saving.
+> - Escape: pressing it in Thino no longer jumps to a note in another tab.
+> - Search: in Obsidian 1.12, global search opens again while the cursor is in the Thino editor.
+> - Saved queries: one damaged entry no longer hides all the others.
+
+> [!tips]+ 中文
+>
+> ## 变更
+>
+> - 手机侧栏：Thino 侧栏改为在 Obsidian 自带的左侧抽屉中打开，点侧栏按钮、滑动或用命令都可以。底部的切换按钮可在 Thino 与 Obsidian 两侧之间来回切换，文件列表、书签等仍然一点即达；侧栏中的“全部 Thino”可回到列表。
+> - 手机顶栏：搜索框占满剩余宽度，各页面在顶栏显示名称。4.0 布局的侧栏中不再重复显示搜索框。
+> - 加载：启动时读取全部笔记更快。以 1 万条笔记测试，桌面端用时减少约 10%，手机模式减少约 30%。
+>
+> ## 修复
+>
+> - 手机顶栏：滚动、打开侧栏或切换页面时不再向下移动。
+> - 编辑：部分手写格式的条目在编辑时，可能改到相邻的另一条 Thino；现在会准确找到所编辑的条目。
+> - 保存：上一次保存尚未完成时继续输入的文字不再丢失。
+> - Flow 视图：在某一行输入时如有笔记变化，文字可能写进另一条 Thino；现在焦点和文字都会留在原来的行，新建的行保存后也会立即出现在列表中。
+> - Esc：在 Thino 中按下后不再跳到其他标签页的笔记。
+> - 搜索：在 Obsidian 1.12 中，光标位于 Thino 编辑器时可以正常打开全局搜索。
+> - 检索式：一条损坏的记录不再导致其余检索式全部消失。
+
 # 4.0.2
 
 > [!note]- English
