@@ -1,3 +1,23 @@
+# 4.2.0
+
+> [!note]- English
+>
+> ## Changes
+>
+> - End-to-end encryption: added cross-platform note encryption (`thino-enc:v1`) interoperable with Thino Desktop, Thino Mobile and Thino Web using the same master password. You can encrypt individual memos, toggle encryption in the composer, unlock and edit encrypted memos in place, or lock the current session anytime.
+> - Sync encryption: added a one-way account-level Sync Encryption toggle in Sync settings. Enabling it first encrypts existing plaintext memos in the vault, then permanently locks the account so servers reject plaintext uploads, with clear recovery instructions in case the master password is lost.
+> - Full local export: added offline full-data export in Settings with four formats — Markdown (`.md`), JSON (`.json`), HTML (`.html`) and a daily-notes ZIP archive (`.zip`). Unlocked encrypted memos are decrypted automatically during export.
+> - Morz support: added the Thino for Morz packaging target and host integration so Thino can run inside Morz with PKMer sign-in and official Thino Web sync.
+
+> [!tips]+ 中文
+>
+> ## 变更
+>
+> - 端到端加密：新增跨端统一的笔记加密方案（`thino-enc:v1`），与 Thino 桌面端、移动端及 Thino Web 共用同一主密码互通解密。支持单条笔记加解密、写作框发送即加密、卡片解锁后原地编辑重加密以及随时上锁当前会话。
+> - 同步加密：在同步设置中新增账号级单向「同步加密」开关。开启前会自动加密当前库全部存量明文笔记，开启后永久锁定并由服务端拦截明文上传，同时提供密钥丢失后从已解锁端导出再重导入的恢复提示。
+> - 完整本地导出：设置中新增纯本地完整数据导出，提供 Markdown（`.md`）、JSON（`.json`）、HTML（`.html`）与按天分文件的日记压缩包（`.zip`）四种格式；已解锁的加密笔记会自动导出为明文。
+> - Morz 适配：新增 Thino for Morz 构建产物与宿主集成，支持在 Morz 中登录 PKMer 并使用官方 Thino Web 同步服务。
+
 # 4.1.0
 
 > [!note]- English
