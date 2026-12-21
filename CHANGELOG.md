@@ -1,3 +1,23 @@
+# 4.3.0
+
+> [!note]- English
+>
+> ## Changes
+>
+> - Thino One access: active Thino One subscriptions now unlock Thino Pro features in Obsidian and Morz while subscribed, with periodic online verification; existing perpetual Thino Pro licenses remain independent and unaffected.
+> - Encrypted note AI protection: notes encrypted individually or under account-level sync encryption are automatically blocked from being sent to cloud AI providers.
+> - AI credit balance: added PKMer AI credit balance indicators, refresh controls, credit gate protection for drafts, and quick top-up links across Settings, Super Chat, and inline prompts.
+> - Pricing links: updated subscription links in plugin settings and documentation to point to the Thino One page.
+
+> [!tips]+ 中文
+>
+> ## 变更
+>
+> - Thino One 订阅：支持使用有效的 Thino One 订阅在 Obsidian 与 Morz 中解锁有效期内的本地 Thino Pro 权益并定期在线复核；原有独立买断的 Thino Pro 永久授权不受影响。
+> - 加密笔记 AI 保护：单条加密笔记及账号开启端到端同步加密后，自动拦截云端 AI 请求，防止加密或私密内容外发。
+> - AI 积分余额：在设置、Super 对话与行内入口新增 PKMer AI 积分余额显示、刷新与快捷充值入口；积分耗尽时保留草稿并提示前往 PKMer 个人中心充值。
+> - 定价入口：插件设置与说明文档中的订阅链接统一指向 Thino One 定价页。
+
 # 4.2.0
 
 > [!note]- English
