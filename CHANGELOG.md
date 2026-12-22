@@ -1,3 +1,19 @@
+# 4.3.1
+
+> [!note]- English
+>
+> ## Changes
+>
+> - WebP image compression: pasted, dragged, selected, HTTP-imported, and WeChat-received static images (PNG/JPEG/BMP/TIFF) are automatically resized (max 2560px) and compressed to WebP before saving to the vault; SVG vectors and multi-frame animated GIF/WebP are preserved as is.
+> - Image picker format support: added `image/webp` to the composer file picker accept list.
+
+> [!tips]+ 中文
+>
+> ## 变更
+>
+> - 图片自动压缩转 WebP：编辑器选图、粘贴、拖拽、全局摘录、卡片内插图、本地 HTTP API 与微信收图在落盘前自动将静态位图（PNG / JPEG / BMP / TIFF）等比限制长边至 2560px 并压缩转为 WebP；SVG 矢量图与多帧动图（GIF / 动画 WebP）自动原样保留。
+> - 补全图片选择器格式：编辑器选图窗口支持直接选择 `image/webp` 文件。
+
 # 4.3.0
 
 > [!note]- English
