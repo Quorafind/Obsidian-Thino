@@ -1,3 +1,17 @@
+# 4.3.2
+
+> [!note]- English
+>
+> ## Fixes
+>
+> - Settings modal fix: fixed clicking "Open Settings" or feature shortcut cards doing nothing on Obsidian 1.16+ by dynamically subclassing Obsidian's `PopoutModal` behind `requireApiVersion('1.13.0')` so its internal `windowHost` initializes properly and follows the native "Open settings in new window" preference.
+
+> [!tips]+ 中文
+>
+> ## 修复
+>
+> - 修复 Obsidian 1.16+ 无法打开设置：修复新版 Obsidian 中点击「打开设置」及功能快捷卡片无响应的问题，改为在 `requireApiVersion('1.13.0')` 门控下动态继承 Obsidian `PopoutModal` 基类以正确初始化内部 `windowHost`，同时遵循原生的「在新窗口中打开设置」开关。
+
 # 4.3.1
 
 > [!note]- English
