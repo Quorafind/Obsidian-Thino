@@ -1,3 +1,21 @@
+# 4.3.3
+
+> [!note]- English
+>
+> ## Performance
+>
+> - Non-blocking startup: moved Pro license re-verification off the `onload` critical path with a 10s request timeout, and decoupled layout-ready initialization from full vault memo scanning so Obsidian opens without waiting on network or disk scans.
+> - Zero startup subprocesses: PKMer OAuth and free users no longer spawn `REG.exe` / `ioreg` at startup to resolve a machine ID; desktop OAuth binds synchronously to the device key while legacy activation codes remain supported on demand.
+> - Lazy binary vector index: switched local vector storage from full-load JSON (`vectors/index.json`) to an on-demand binary Int8-quantized index (`vectors/index.bin`), cutting disk size by ~17x, parse time by >100x, and startup vector load cost to zero with automatic one-time migration.
+
+> [!tips]+ 中文
+>
+> ## 性能优化
+>
+> - 启动非阻塞化：将 Pro 授权在线复核移出插件 `onload` 阻塞链路并为认证请求增加 10 秒超时保护，同时解除 `onLayoutReady` 对全库扫描的串行等待，避免弱网或大库拖慢 Obsidian 启动时间。
+> - 去除启动期设备标识子进程：PKMer OAuth 与免费用户启动时不再拉起 `REG.exe` / `ioreg` 外部子进程，桌面端 OAuth 改为同步读取本机设备标识，旧版激活码按需兼容不受影响。
+> - Super 向量索引懒加载与二进制压缩：本地向量库由启动全量读取 JSON（`vectors/index.json`）升级为按需懒加载的紧凑 Int8 量化二进制格式（`vectors/index.bin`），磁盘体积压缩约 17 倍、解析提速超 100 倍、启动向量开销降至零，并支持旧索引自动一次性迁移。
+
 # 4.3.2
 
 > [!note]- English
