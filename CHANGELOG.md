@@ -1,3 +1,17 @@
+# 4.3.4
+
+> [!note]- English
+>
+> ## Fixes
+>
+> - Legacy cache startup fix: fixed a 4.3.3 startup failure when upgrading from earlier versions with a legacy `verifyState: null` cache entry, where `scheduleProRecheck` threw a `TypeError` and prevented the plugin from loading.
+
+> [!tips]+ 中文
+>
+> ## 修复
+>
+> - 修复旧版缓存导致启动失败：修复从早期版本升级到 4.3.3 后，本地遗留的 `verifyState: null` 缓存导致启动阶段 `scheduleProRecheck` 抛出 `TypeError`、插件无法启用的问题。
+
 # 4.3.3
 
 > [!note]- English
